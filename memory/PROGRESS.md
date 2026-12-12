@@ -14,6 +14,18 @@
 
 ---
 
+## Iteration 2 · 2026-12-12
+
+- **目标**：补齐「现在」与项目详情两处内容入口，让站点结构更完整。
+- **完成**：
+  - **T-017** 新增 `/now` 页面：`src/pages/now.astro`，用 bento 展示「此刻正在 / 最近在做 / 最近在读 / 最近在写」；接入主导航（`site.nav`）、页脚与首页 Now 卡片（整卡可点，末尾「看看」箭头）。
+  - **T-018** 项目详情页：`src/data/projects.ts` 增加 `slug` / `goal` / `progress`，并导出 `statusLabel` / `statusChip` / `projectHref`；新增 `src/pages/projects/[slug].astro`（目标、进展、技术栈、Quick facts、外链 CTA、上一个/下一个）；`projects.astro` 卡片改为内部详情链接并复用共享状态映射。
+  - 未写死 base，全部内部链接走 `url()`；新增样式复用现有令牌与卡片体系。
+- **验证**：`npm ci` 通过；`npm run check` 0 errors / 0 warnings / 0 hints；`npm run build` 通过（15 pages，新增 `/now` 与 4 个项目详情）；抽查产物链接均带 `/ai-auto-update-website` 前缀。
+- **下一步**：Now 仍保留 **T-016**（需要截图对比，适合在有视觉环境时做），之后可做 **T-019** 站内搜索或提升 **T-020** 归档页。
+
+---
+
 ## Iteration 1 · 2026-12-12
 
 - **目标**：完成 BACKLOG Now 里三个小而常用的交互改进。

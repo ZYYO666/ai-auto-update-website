@@ -1,21 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/Icon.astro';
-import { projects } from '@/data/projects';
-
-const statusLabel: Record<string, string> = {
-  building: '进行中',
-  shipped: '已上线',
-  experiment: '实验',
-  planned: '计划中',
-};
-
-const statusChip: Record<string, string> = {
-  building: 'chip--mint',
-  shipped: 'chip--indigo',
-  experiment: 'chip--amber',
-  planned: 'chip--violet',
-};
+import { projectHref, projects, statusChip, statusLabel } from '@/data/projects';
+import { url } from '@/lib/url';
 
 const sizes = ['span-2 row-2', 'span-2', 'span-1', 'span-1'];
 ---
@@ -39,9 +26,7 @@ const sizes = ['span-2 row-2', 'span-2', 'span-1', 'span-1'];
           projects.map((project, index) => (
             <a
               class={`card card--${project.accent} ${sizes[index] ?? 'span-1'} project-card`}
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={url(projectHref(project))}
             >
               <div class="card-head">
                 <span class="project-icon">
@@ -62,8 +47,9 @@ const sizes = ['span-2 row-2', 'span-2', 'span-1', 'span-1'];
                 <div class="chips">
                   {project.tags.map((tag) => <span class="chip">{tag}</span>)}
                 </div>
-                <span class="card-arrow" aria-label={`打开 ${project.title}`}>
-                  <Icon name="arrowUpRight" size={17} />
+                <span class="card-arrow" aria-label={`查看 ${project.title} 详情`}>
+                  查看详情
+                  <Icon name="arrowRight" size={16} />
                 </span>
               </div>
             </a>

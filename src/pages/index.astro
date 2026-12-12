@@ -45,7 +45,7 @@ const shipped = projects.filter((p) => p.status === 'building' || p.status === '
           </div>
         </div>
 
-        <div class="card card--mint span-2">
+        <a class="card card--mint span-2" href={url('/now')}>
           <div class="card-head">
             <span class="card-label">Now</span>
             <span class="status-dot" aria-label="在线"></span>
@@ -54,12 +54,18 @@ const shipped = projects.filter((p) => p.status === 'building' || p.status === '
           <p class="card-text">
             把这个博客一点点打磨成喜欢的样子：更细腻的排版、更顺手的交互，还有更多可以慢慢读的文章。
           </p>
-          <div class="chips mt-auto">
-            <span class="chip chip--mint">迭代 UI</span>
-            <span class="chip chip--mint">写文章</span>
-            <span class="chip chip--mint">收集灵感</span>
+          <div class="now-teaser-foot mt-auto">
+            <div class="chips">
+              <span class="chip chip--mint">迭代 UI</span>
+              <span class="chip chip--mint">写文章</span>
+              <span class="chip chip--mint">收集灵感</span>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              看看
+              <Icon name="arrowRight" size={14} />
+            </span>
           </div>
-        </div>
+        </a>
 
         <div class="card card--amber">
           <span class="card-label">Archive</span>
@@ -168,6 +174,17 @@ const shipped = projects.filter((p) => p.status === 'building' || p.status === '
 </BaseLayout>
 
 <style>
+  .now-teaser-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .now-teaser-foot .card-arrow {
+    flex: none;
+  }
+
   .stat-num {
     font-family: var(--font-display);
     font-size: clamp(2.6rem, 6vw, 3.4rem);
@@ -179,9 +196,7 @@ const shipped = projects.filter((p) => p.status === 'building' || p.status === '
   .featured {
     position: relative;
     isolation: isolate;
-  }
-
-  .featured::before {
+  }  .featured::before {
     content: '';
     position: absolute;
     inset: 0;
