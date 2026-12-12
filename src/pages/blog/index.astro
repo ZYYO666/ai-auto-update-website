@@ -51,6 +51,7 @@ const tags = tagCounts(posts);
   );
   const cards = Array.from(document.querySelectorAll<HTMLElement>('.post-card[data-tags]'));
   const empty = document.getElementById('no-results');
+  const valid = new Set(buttons.map((btn) => btn.dataset.filter ?? 'all'));
 
   function apply(filter: string) {
     let visible = 0;
@@ -66,7 +67,28 @@ const tags = tagCounts(posts);
     }
   }
 
-  for (const btn of buttons) {
-    btn.addEventListener('click', () => apply(btn.dataset.filter ?? 'all'));
+  function readFilter(): string {
+    const tag = new URLSearchParams(window.location.search).get('tag');
+    return tag && valid.has(tag) ? tag : 'all';
   }
+
+  function syncUrl(filter: string, push: boolean) {
+    const next = new URL(window.location.href);
+    if (filter === 'all') next.searchParams.delete('tag');
+    else next.searchParams.set('tag', filter);
+    const method = push ? 'pushState' : 'replaceState';
+    window.history[method]({ tag: filter }, '', next);
+  }
+
+  apply(readFilter());
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter ?? 'all';
+      apply(filter);
+      syncUrl(filter, true);
+    });
+  }
+
+  window.addEventListener('popstate', () => apply(readFilter()));
 </script>

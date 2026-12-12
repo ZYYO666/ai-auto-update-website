@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button class="back-to-top" type="button" id="back-to-top" aria-label="回到顶部" hidden>
+  <Icon name="arrowUp" size={18} />
+</button>
+
+<script>
+  const button = document.getElementById('back-to-top');
+
+  if (button) {
+    const threshold = () => window.innerHeight * 0.9;
+    const update = () => {
+      button.hidden = window.scrollY < threshold();
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+
+    button.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+</script>
