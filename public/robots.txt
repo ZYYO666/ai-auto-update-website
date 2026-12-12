@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zyyo666.github.io/ai-auto-update-website/sitemap-index.xml

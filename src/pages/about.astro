@@ -1,0 +1,279 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/lib/site';
+import { url } from '@/lib/url';
+
+const values = [
+  { icon: 'compass', title: '先想清楚', text: '动手之前，先问自己到底想解决什么。' },
+  { icon: 'layers', title: '少即是多', text: '删掉不必要的东西，让重要的部分呼吸。' },
+  { icon: 'sparkles', title: '保留玩心', text: '偶尔为了好玩做一个没人要求的功能。' },
+  { icon: 'heart', title: '对人温柔', text: '界面背后是具体的人，包括未来的自己。' },
+] as const;
+
+const timeline = [
+  {
+    year: '2026',
+    title: '重新开始写博客',
+    text: '用 Astro 搭了这个站点，决定把散落的想法收拢到一个地方。',
+  },
+  {
+    year: '2025',
+    title: '沉迷界面细节',
+    text: '开始收集动效、网格和排版里的微小决定，并试着解释它们。',
+  },
+  {
+    year: '2024',
+    title: '从「能用」到「想用」',
+    text: '第一次意识到，功能性之外，情绪也是产品的一部分。',
+  },
+];
+
+const colophon = [
+  ['Framework', 'Astro'],
+  ['Content', 'Markdown'],
+  ['Type', 'Space Grotesk / Inter / JetBrains Mono'],
+  ['Hosting', 'GitHub Pages'],
+];
+---
+
+<BaseLayout
+  title="About"
+  description="关于 zyyo：一个喜欢设计、代码与网格的人，以及这个博客背后的想法。"
+>
+  <section class="page">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">About</span>
+        <h1>你好，我是 zyyo。</h1>
+        <p>做设计，也写代码。喜欢把复杂的东西，收拾成安静又顺手的样子。</p>
+      </div>
+
+      <div class="bento">
+        <div class="card card--indigo span-2 row-2 intro-card">
+          <div class="hero-top">
+            <span class="eyebrow">Profile</span>
+            <div class="avatar" aria-hidden="true">z</div>
+          </div>
+          <div class="mt-auto stack" style="gap: 0.8rem">
+            <h2>在设计与代码之间来回横跳。</h2>
+            <p class="card-text">
+              我喜欢琢磨界面里那些说不清道不明的「手感」：一个圆角、一次过渡、一段留白。
+              这个博客是我练习这些事的地方——既是作品，也是笔记。
+            </p>
+            <div class="chips">
+              <span class="chip chip--indigo">Design</span>
+              <span class="chip chip--indigo">Frontend</span>
+              <span class="chip chip--indigo">Bento</span>
+              <span class="chip chip--indigo">Writing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card span-2">
+          <span class="card-label">Quick facts</span>
+          <dl class="facts mt-auto">
+            <div>
+              <dt>所在地</dt>
+              <dd>互联网的某个角落</dd>
+            </div>
+            <div>
+              <dt>在做</dt>
+              <dd>这个博客 · 设计笔记</dd>
+            </div>
+            <div>
+              <dt>偏好</dt>
+              <dd>大圆角 · 暖色纸感 · 微动效</dd>
+            </div>
+            <div>
+              <dt>状态</dt>
+              <dd><span class="status-dot"></span> 持续迭代中</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card card--mint span-2">
+          <div class="card-head">
+            <span class="card-label">Now</span>
+            <span class="status-dot" aria-label="在线"></span>
+          </div>
+          <h2 class="card-title">此刻正在</h2>
+          <p class="card-text">
+            继续打磨这个站点的视觉与交互，写更多关于设计系统的文章，
+            并尝试用更少的 JavaScript 做出更有趣的东西。
+          </p>
+        </div>
+
+        <div class="card card--violet span-2 row-2">
+          <span class="card-label">What I care about</span>
+          <h2 class="card-title">几个小原则</h2>
+          <ul class="value-list mt-auto">
+            {
+              values.map((value) => (
+                <li>
+                  <span class="value-icon">
+                    <Icon name={value.icon} size={17} />
+                  </span>
+                  <div>
+                    <strong>{value.title}</strong>
+                    <p>{value.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="card card--amber span-2 row-2">
+          <span class="card-label">A short timeline</span>
+          <h2 class="card-title">一些来路</h2>
+          <ol class="timeline mt-auto">
+            {
+              timeline.map((item) => (
+                <li>
+                  <span class="year">{item.year}</span>
+                  <div>
+                    <strong>{item.title}</strong>
+                    <p>{item.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <div class="card span-2">
+          <span class="card-label">Say hi</span>
+          <h2 class="card-title">想聊聊？</h2>
+          <p class="card-text">
+            如果你也喜欢界面、动效，或者只是路过想说声 hello，欢迎在 GitHub 找到我。
+          </p>
+          <div class="hero-actions mt-auto">
+            <a class="btn btn--primary" href={site.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={16} />
+              GitHub
+            </a>
+            <a class="btn" href={url('/rss.xml')}>
+              <Icon name="rss" size={16} />
+              订阅 RSS
+            </a>
+          </div>
+        </div>
+
+        <div class="card colophon span-2">
+          <span class="card-label">Colophon</span>
+          <dl class="facts mt-auto">
+            {
+              colophon.map(([key, value]) => (
+                <div>
+                  <dt>{key}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro-card h2 {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    letter-spacing: -0.03em;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+  }
+
+  .facts > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts > div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .facts dt {
+    color: var(--ink-faint);
+  }
+
+  .facts dd {
+    text-align: right;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .value-list,
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .value-list li,
+  .timeline li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .value-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--violet) 16%, transparent);
+    color: color-mix(in oklab, var(--violet) 70%, var(--ink));
+  }
+
+  .value-list strong,
+  .timeline strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+
+  .value-list p,
+  .timeline p {
+    font-size: 0.83rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .timeline .year {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+    padding-top: 0.15rem;
+    width: 2.5rem;
+  }
+
+  .timeline li {
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .timeline li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+</style>

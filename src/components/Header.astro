@@ -1,0 +1,145 @@
+---
+import { site } from '@/lib/site';
+import { isActive, url } from '@/lib/url';
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href={url('/')} aria-label={`${site.name} 首页`}>
+      <span class="brand-mark">z</span>
+      <span>zyyo</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      {
+        site.nav.map((item) => (
+          <a
+            href={url(item.href)}
+            aria-current={isActive(pathname, item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a
+        class="icon-btn github-link"
+        href={site.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+        title="GitHub"
+      >
+        <Icon name="github" />
+      </a>
+      <ThemeToggle />
+      <button
+        class="icon-btn menu-toggle"
+        type="button"
+        id="menu-toggle"
+        aria-label="打开菜单"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+    {
+      site.nav.map((item) => (
+        <a
+          href={url(item.href)}
+          aria-current={isActive(pathname, item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+    <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</header>
+
+<style>
+  .menu-toggle {
+    display: none;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .github-link {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: grid;
+    }
+
+    .mobile-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 0.6rem clamp(1rem, 4vw, 2rem) 1rem;
+      background: color-mix(in oklab, var(--bg) 92%, transparent);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-nav[hidden] {
+      display: none;
+    }
+
+    .mobile-nav a {
+      padding: 0.75rem 0.4rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-nav a[aria-current='page'] {
+      color: var(--accent);
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('menu-toggle');
+    const panel = document.getElementById('mobile-nav');
+    if (!btn || !panel) return;
+
+    const setOpen = (open) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+      panel.hidden = !open;
+    };
+
+    btn.addEventListener('click', () => setOpen(panel.hidden));
+    panel.addEventListener('click', (event) => {
+      if (event.target instanceof HTMLAnchorElement) setOpen(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 720) setOpen(false);
+    });
+  })();
+</script>

@@ -1,0 +1,40 @@
+---
+import type { Post } from '@/lib/posts';
+import { formatDate, formatDateISO, postHref, readingTime } from '@/lib/posts';
+import { url } from '@/lib/url';
+import Icon from './Icon.astro';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const href = url(postHref(post));
+const minutes = readingTime(post.body);
+---
+
+<article class="post-card" data-tags={post.data.tags.join('|')}>
+  <div class="post-meta">
+    <time datetime={formatDateISO(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+    <span aria-hidden="true">·</span>
+    <span>{minutes} min read</span>
+    {post.data.pinned && <span class="chip chip--accent" style="margin-left:auto">置顶</span>}
+  </div>
+
+  <h3><a href={href}>{post.data.title}</a></h3>
+  <p>{post.data.description}</p>
+
+  <div class="post-foot">
+    <div class="chips">
+      {
+        post.data.tags.slice(0, 3).map((tag) => (
+          <span class="chip">{tag}</span>
+        ))
+      }
+    </div>
+    <a class="card-arrow" href={href} aria-label={`阅读：${post.data.title}`}>
+      阅读
+      <Icon name="arrowRight" size={15} />
+    </a>
+  </div>
+</article>

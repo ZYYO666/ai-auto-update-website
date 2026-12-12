@@ -1,0 +1,72 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostCard from '@/components/PostCard.astro';
+import { getPublishedPosts, tagCounts } from '@/lib/posts';
+
+const posts = await getPublishedPosts();
+const tags = tagCounts(posts);
+---
+
+<BaseLayout
+  title="Blog"
+  description="zyyo 的文章：设计、代码、动效，以及关于界面与生活的一些碎碎念。"
+>
+  <section class="page">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Writing</span>
+        <h1>文字，慢慢写。</h1>
+        <p>
+          关于设计、代码和日常实验的一些记录。共 {posts.length} 篇，按心情和时间排列。
+        </p>
+      </div>
+
+      <div class="tag-filter" role="group" aria-label="按标签筛选文章">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">
+          全部 <span class="filter-count">{posts.length}</span>
+        </button>
+        {
+          tags.map(({ tag, count }) => (
+            <button class="filter-btn" type="button" data-filter={tag} aria-pressed="false">
+              {tag} <span class="filter-count">{count}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="post-grid" id="post-grid">
+        {posts.map((post) => <PostCard post={post} />)}
+      </div>
+
+      <div class="empty" id="no-results" hidden>
+        <p>这个标签下暂时还没有文章。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('.filter-btn'),
+  );
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.post-card[data-tags]'));
+  const empty = document.getElementById('no-results');
+
+  function apply(filter: string) {
+    let visible = 0;
+    for (const card of cards) {
+      const tags = (card.dataset.tags ?? '').split('|').filter(Boolean);
+      const show = filter === 'all' || tags.includes(filter);
+      card.classList.toggle('is-hidden', !show);
+      if (show) visible += 1;
+    }
+    if (empty) empty.hidden = visible > 0;
+    for (const btn of buttons) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
+    }
+  }
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => apply(btn.dataset.filter ?? 'all'));
+  }
+</script>
