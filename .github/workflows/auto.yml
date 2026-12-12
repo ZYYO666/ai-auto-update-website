@@ -121,27 +121,47 @@ jobs:
         run: |
           set -euo pipefail
 
-          # 给 OpenCode 创建 PR 留出短暂缓冲
+          # 给 OpenCode 创建 PR 留出缓冲
           sleep 15
 
-          # 按分支前缀精确查找本次 OpenCode 创建的 PR
-          # schedule 事件下 OpenCode 分支命名规则：
-          #   opencode/scheduled-{random}-{timestamp}
+          echo "=== 当前所有 open PR ==="
+          gh pr list --state open --json number,headRefName,baseRefName,isDraft,mergeable
+
+          # 优先匹配 opencode/scheduled-，fallback 到任意 opencode/ 前缀
           PR_NUMBER=$(gh pr list \
             --state open \
-            --base main \
             --json number,headRefName \
             --jq '
-              map(select(.headRefName | startswith("opencode/scheduled-")))
+              ( map(select(.headRefName | startswith("opencode/scheduled-"))) )
+              + ( map(select(.headRefName | startswith("opencode/"))) )
+              | unique_by(.number)
               | sort_by(.number) | reverse | .[0].number
             ')
 
           if [ -z "$PR_NUMBER" ] || [ "$PR_NUMBER" = "null" ]; then
-            echo "未找到 OpenCode 的 scheduled PR，可能本次没有产生变更。"
-            exit 0
+            echo "❌ 未找到 OpenCode 创建的 PR，请检查上面列出的 open PR"
+            exit 1   # 改成非 0 退出，让失败在 Actions 页面可见
           fi
 
           echo "准备自动合并 PR #$PR_NUMBER"
+
+          # 如果 PR 是 draft，先转 ready（draft PR 无法 merge）
+          IS_DRAFT=$(gh pr view "$PR_NUMBER" --json isDraft --jq '.isDraft')
+          if [ "$IS_DRAFT" = "true" ]; then
+            echo "PR 是 draft，转为 ready for review"
+            gh pr ready "$PR_NUMBER"
+          fi
+
+          # 轮询 mergeable 状态（GitHub 计算 mergeable 有延迟，刚创建时常为 UNKNOWN）
+          for i in 1 2 3 4 5 6; do
+            MERGEABLE=$(gh pr view "$PR_NUMBER" --json mergeable --jq '.mergeable')
+            echo "第 $i 次检查 mergeable: $MERGEABLE"
+            if [ "$MERGEABLE" = "MERGEABLE" ]; then
+              break
+            fi
+            sleep 10
+          done
+
           gh pr merge "$PR_NUMBER" \
             --squash \
             --delete-branch \
