@@ -14,6 +14,19 @@
 
 ---
 
+## Iteration 1 · 2026-12-12
+
+- **目标**：完成 BACKLOG Now 里三个小而常用的交互改进。
+- **完成**：
+  - **T-013** 文章代码块复制按钮：`src/pages/blog/[...slug].astro` 用原生 JS 包裹 `.prose pre`，注入「复制」按钮；`global.css` 新增 `.code-block` / `.code-copy`，顶部留白避免遮挡代码，成功/失败均有文字反馈。
+  - **T-014** 可分享标签筛选：`src/pages/blog/index.astro` 用 `?tag=` 同步筛选状态（`pushState` / `replaceState`），加载时恢复、`popstate` 响应前进后退，非法标签回落到「全部」。
+  - **T-015** 回到顶部按钮：新增 `src/components/BackToTop.astro`（含 `arrowUp` 图标），在 `BaseLayout` 中挂载；滚动超过约 0.9 屏显示，点击平滑回顶，尊重 `prefers-reduced-motion`；`global.css` 新增 `.back-to-top` 样式。
+- **验证**：`npm ci` 通过；`npm run check` 0 errors / 0 warnings / 0 hints；`npm run build` 通过（10 pages）；产物中已确认 `back-to-top`、`code-block`、`pushState` 存在。
+- **下一步**：Now 领 **T-016**（视觉小步打磨）/ **T-017**（`/now` 页面）/ **T-018**（项目详情页）。三者独立，可先做 T-016 收尾当前视觉，再开 T-017。
+- **备注**：未写死 base（脚本只操作当前 URL）；新增 JS 均为少量原生脚本，无新依赖。
+
+---
+
 ## Iteration 0 · 2026-12-12
 
 - **目标**：从空仓库初始化 zyyo 博客，并建立可长期运行的外部记忆系统。
