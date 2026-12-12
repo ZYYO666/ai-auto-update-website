@@ -1,0 +1,124 @@
+name: opencode-scheduled-automerge
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # 每 5 分钟触发（GitHub 最小粒度）
+  workflow_dispatch:         # 保留手动触发，方便调试
+
+concurrency:
+  group: opencode-scheduled-${{ github.repository }}
+  cancel-in-progress: false   # 不取消正在运行的，新触发排队；真正的“跳过”由 guard job 完成
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: read               # guard job 查询 workflow runs 需要
+
+jobs:
+  # ------------------------------------------------------------------
+  # Guard job：检测同一 workflow 是否有其他 in_progress 运行
+  # 有则 skip=true，opencode job 直接不执行，避免重叠
+  # ------------------------------------------------------------------
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Check for overlapping runs
+        id: check
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const workflowFile = 'opencode-scheduled-automerge.yml';
+            const runs = await github.rest.actions.listWorkflowRuns({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: workflowFile,
+              status: 'in_progress',
+              per_page: 100,
+            });
+
+            const others = runs.data.workflow_runs.filter(
+              run => run.id !== context.runId
+            );
+
+            if (others.length > 0) {
+              core.info(
+                `发现 ${others.length} 个其他进行中的运行，本轮跳过。` +
+                `运行 ID: ${others.map(r => r.id).join(', ')}`
+              );
+              core.setOutput('skip', 'true');
+            } else {
+              core.info('没有其他进行中的运行，继续执行。');
+              core.setOutput('skip', 'false');
+            }
+
+  # ------------------------------------------------------------------
+  # OpenCode job：guard 确认无重叠后才执行
+  # OpenCode 在 schedule 事件下默认会创建 opencode/scheduled-* 分支并开 PR
+  # 后续步骤再把这个 PR 自动 squash merge 到 main
+  # ------------------------------------------------------------------
+  opencode:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: true   # GITHUB_TOKEN 模式下需要凭据来 push
+
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run OpenCode (scheduled iteration)
+        uses: anomalyco/opencode/github@latest
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          model: opencode/deepseek-v4.1-flash-free
+          use_github_token: true
+          prompt: |
+            读取仓库根目录的 AGENT.md 和 MEMORY/ 目录（如果存在）。
+            找到当前迭代进度和下一个可拆分任务，执行它。
+            完成后更新 MEMORY/ 中的进度记录，确保下一次唤醒能继续。
+
+      - name: Auto-merge the PR created by OpenCode
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          # 给 OpenCode 创建 PR 留出短暂缓冲
+          sleep 15
+
+          # 按分支前缀精确查找本次 OpenCode 创建的 PR
+          # schedule 事件下 OpenCode 分支命名规则：
+          #   opencode/scheduled-{random}-{timestamp}
+          PR_NUMBER=$(gh pr list \
+            --state open \
+            --base main \
+            --json number,headRefName \
+            --jq '
+              map(select(.headRefName | startswith("opencode/scheduled-")))
+              | sort_by(.number) | reverse | .[0].number
+            ')
+
+          if [ -z "$PR_NUMBER" ] || [ "$PR_NUMBER" = "null" ]; then
+            echo "未找到 OpenCode 的 scheduled PR，可能本次没有产生变更。"
+            exit 0
+          fi
+
+          echo "准备自动合并 PR #$PR_NUMBER"
+          gh pr merge "$PR_NUMBER" \
+            --squash \
+            --delete-branch \
+            --subject "chore: auto-merge scheduled OpenCode iteration" \
+            --admin
