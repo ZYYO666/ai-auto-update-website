@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "*/5 * * * *"   # 每 5 分钟触发（GitHub 最小粒度）
   workflow_dispatch:         # 保留手动触发，方便调试
+  # ⚠️ 临时：用于首次“注册”本 workflow 到 Actions 子系统
+  #   - 只针对本文件本身的变更，避免日常 push 干扰
+  #   - 注册成功后请删除下面这个 push 块
+  push:
+    paths:
+      - '.github/workflows/opencode-scheduled-automerge.yml'
 
 concurrency:
   group: opencode-scheduled-${{ github.repository }}
@@ -19,6 +25,7 @@ jobs:
   # ------------------------------------------------------------------
   # Guard job：检测同一 workflow 是否有其他 in_progress 运行
   # 有则 skip=true，opencode job 直接不执行，避免重叠
+  # 同时容忍 404（workflow 尚未在 Actions 子系统注册）
   # ------------------------------------------------------------------
   guard:
     runs-on: ubuntu-latest
@@ -31,13 +38,26 @@ jobs:
         with:
           script: |
             const workflowFile = 'opencode-scheduled-automerge.yml';
-            const runs = await github.rest.actions.listWorkflowRuns({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              workflow_id: workflowFile,
-              status: 'in_progress',
-              per_page: 100,
-            });
+            let runs;
+            try {
+              runs = await github.rest.actions.listWorkflowRuns({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                workflow_id: workflowFile,
+                status: 'in_progress',
+                per_page: 100,
+              });
+            } catch (error) {
+              if (error.status === 404) {
+                core.info(
+                  `工作流 "${workflowFile}" 尚未在 Actions 子系统注册，` +
+                  `视为无重叠运行，继续执行（本次运行将完成注册）。`
+                );
+                core.setOutput('skip', 'false');
+                return;
+              }
+              throw error;
+            }
 
             const others = runs.data.workflow_runs.filter(
               run => run.id !== context.runId
@@ -56,12 +76,17 @@ jobs:
 
   # ------------------------------------------------------------------
   # OpenCode job：guard 确认无重叠后才执行
+  # 注意 if 中额外限制了 event_name：
+  #   - push 事件仅用于注册 workflow，不跑 OpenCode，避免浪费 API 额度
+  #   - 只有 schedule / workflow_dispatch 才真正执行
   # OpenCode 在 schedule 事件下默认会创建 opencode/scheduled-* 分支并开 PR
   # 后续步骤再把这个 PR 自动 squash merge 到 main
   # ------------------------------------------------------------------
   opencode:
     needs: guard
-    if: needs.guard.outputs.skip != 'true'
+    if: |
+      needs.guard.outputs.skip != 'true' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
