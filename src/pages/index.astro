@@ -1,0 +1,275 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import PostCard from '@/components/PostCard.astro';
+import { projects } from '@/data/projects';
+import { site } from '@/lib/site';
+import {
+  formatDate,
+  getPublishedPosts,
+  postHref,
+  readingTime,
+} from '@/lib/posts';
+import { url } from '@/lib/url';
+
+const posts = await getPublishedPosts();
+const featured = posts.find((post) => post.data.pinned) ?? posts[0];
+const latest = posts.filter((post) => post.id !== featured?.id).slice(0, 3);
+const stack = ['Astro', 'TypeScript', 'CSS', 'Node.js', 'Figma', 'Markdown'];
+const shipped = projects.filter((p) => p.status === 'building' || p.status === 'shipped').length;
+---
+
+<BaseLayout>
+  <section class="page">
+    <div class="container stack" style="gap: clamp(2.5rem, 6vw, 4.5rem)">
+      <div class="bento">
+        <div class="card hero-card span-2 row-2">
+          <div class="hero-top">
+            <span class="eyebrow">Hello, world</span>
+            <div class="avatar" aria-hidden="true">z</div>
+          </div>
+
+          <div class="stack" style="gap: 0.9rem">
+            <h1>我是 <em>zyyo</em><br />做设计，也写代码。</h1>
+            <p class="lede">
+              一个喜欢把想法折叠进网格里的人。这里记录我的文章、项目，以及那些还来不及命名的念头。
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href={url('/blog')}>
+              读点文章
+              <Icon name="arrowRight" size={16} />
+            </a>
+            <a class="btn" href={url('/about')}>关于我</a>
+          </div>
+        </div>
+
+        <div class="card card--mint span-2">
+          <div class="card-head">
+            <span class="card-label">Now</span>
+            <span class="status-dot" aria-label="在线"></span>
+          </div>
+          <h2 class="card-title">此刻正在</h2>
+          <p class="card-text">
+            把这个博客一点点打磨成喜欢的样子：更细腻的排版、更顺手的交互，还有更多可以慢慢读的文章。
+          </p>
+          <div class="chips mt-auto">
+            <span class="chip chip--mint">迭代 UI</span>
+            <span class="chip chip--mint">写文章</span>
+            <span class="chip chip--mint">收集灵感</span>
+          </div>
+        </div>
+
+        <div class="card card--amber">
+          <span class="card-label">Archive</span>
+          <div class="mt-auto">
+            <div class="stat-num">{posts.length}</div>
+            <p class="card-text">篇文章 · {shipped} 个项目进行中</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-label">Stack</span>
+          <div class="chips mt-auto">
+            {stack.map((item) => <span class="chip chip--indigo">{item}</span>)}
+          </div>
+        </div>
+
+        {
+          featured && (
+            <a
+              class="card card--indigo span-2 row-2 featured"
+              href={url(postHref(featured))}
+            >
+              <div class="card-head">
+                <span class="card-label">Featured</span>
+                <span class="chip chip--accent">置顶</span>
+              </div>
+              <div class="featured-body mt-auto">
+                <h2>{featured.data.title}</h2>
+                <p class="card-text">{featured.data.description}</p>
+              </div>
+              <div class="featured-foot">
+                <span class="mono text-sm">
+                  {formatDate(featured.data.pubDate)} · {readingTime(featured.body)} min
+                </span>
+                <span class="card-arrow">
+                  阅读
+                  <Icon name="arrowUpRight" size={16} />
+                </span>
+              </div>
+              <span class="featured-mark" aria-hidden="true">*</span>
+            </a>
+          )
+        }
+
+        <div class="card card--ink span-2 quote-card">
+          <span class="card-label">Note to self</span>
+          <blockquote>
+            “把界面做慢一点，<br />让人愿意多待一会儿。”
+          </blockquote>
+          <p class="card-text">— 一个还在练习克制的设计师</p>
+        </div>
+
+        <div class="card">
+          <span class="card-label">Elsewhere</span>
+          <div class="link-list mt-auto">
+            <a href={site.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={17} />
+              GitHub
+              <Icon name="arrowUpRight" size={14} class="link-arrow" />
+            </a>
+            <a href={url('/rss.xml')}>
+              <Icon name="rss" size={17} />
+              RSS
+              <Icon name="arrowUpRight" size={14} class="link-arrow" />
+            </a>
+          </div>
+        </div>
+
+        <div class="card card--violet">
+          <Icon name="coffee" size={26} />
+          <div class="mt-auto">
+            <p class="card-title">Powered by</p>
+            <p class="card-text">咖啡、好奇心，<br />和一点点固执。</p>
+          </div>
+        </div>
+      </div>
+
+      <section aria-labelledby="recent-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Writing</span>
+            <h2 id="recent-title">最近写下的</h2>
+          </div>
+          <a class="card-arrow" href={url('/blog')}>
+            全部文章
+            <Icon name="arrowRight" size={15} />
+          </a>
+        </div>
+
+        {
+          latest.length > 0 ? (
+            <div class="post-grid">
+              {latest.map((post) => (
+                <PostCard post={post} />
+              ))}
+            </div>
+          ) : (
+            <div class="empty">
+              <p>文章正在路上。</p>
+            </div>
+          )
+        }
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .featured {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .featured::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      24rem 20rem at 100% 0%,
+      color-mix(in oklab, var(--indigo) 22%, transparent),
+      transparent 70%
+    );
+  }
+
+  .featured-body h2 {
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    margin-bottom: 0.6rem;
+  }
+
+  .featured-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.4rem;
+  }
+
+  .featured-mark {
+    position: absolute;
+    right: -0.4rem;
+    bottom: -1.4rem;
+    font-size: 8rem;
+    line-height: 1;
+    color: color-mix(in oklab, var(--indigo) 16%, transparent);
+    z-index: -1;
+    pointer-events: none;
+    transition: transform 0.6s var(--ease);
+  }
+
+  .featured:hover .featured-mark {
+    transform: rotate(24deg) scale(1.05);
+  }
+
+  .quote-card blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .link-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--line);
+    transition: color 0.2s;
+  }
+
+  .link-list a:last-child {
+    border-bottom: none;
+  }
+
+  .link-list a:hover {
+    color: var(--accent);
+  }
+
+  .link-list :global(.link-arrow) {
+    margin-left: auto;
+    opacity: 0.5;
+    transition: transform 0.25s var(--ease), opacity 0.2s;
+  }
+
+  .link-list a:hover :global(.link-arrow) {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+
+  .section-head > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+</style>

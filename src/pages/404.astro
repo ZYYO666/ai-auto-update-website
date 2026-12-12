@@ -1,0 +1,58 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { url } from '@/lib/url';
+---
+
+<BaseLayout title="404" description="页面走丢了。" noindex>
+  <section class="page">
+    <div class="container">
+      <div class="bento not-found">
+        <div class="card card--accent span-2 row-2 code-card">
+          <span class="eyebrow">Error</span>
+          <div class="code">404</div>
+          <p class="card-text">这一格是空的，就像你正在找的页面。</p>
+        </div>
+
+        <div class="card span-2">
+          <span class="card-label">Lost?</span>
+          <h2 class="card-title">页面走丢了</h2>
+          <p class="card-text">
+            也许它被挪走了、改名了，或者从来就没有存在过。没关系，我们换个地方逛逛。
+          </p>
+          <div class="hero-actions mt-auto">
+            <a class="btn btn--primary" href={url('/')}>
+              <Icon name="home" size={16} />
+              回到首页
+            </a>
+            <a class="btn" href={url('/blog')}>看看文章</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .code-card {
+    justify-content: space-between;
+    min-height: 260px;
+  }
+
+  .code {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 16vw, 8rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    background: linear-gradient(120deg, var(--accent), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+</style>
