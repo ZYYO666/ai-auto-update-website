@@ -1,30 +1,36 @@
-# .github/workflows/deploy-pages.yml
-name: Deploy GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
-  workflow_run:
-    workflows: ["opencode-scheduled-automerge"]   # 必须是主工作流的 name 字段，完全匹配
-    types: [completed]
-    branches: [main]
+  push:
+    branches: [ main ] # 当推送到 main 分支时触发
+  workflow_dispatch: # 允许在 Actions 页面手动触发
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
-  deploy:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+  build:
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
+    steps:
+      - name: Checkout your repository using git
+        uses: actions/checkout@v6
+      - name: Install, build, and upload your site
+        uses: withastro/action@v6
+        # 如果需要，可以取消注释并配置可选参数
+        # with:
+        #   path: . # Astro 项目的根目录（默认为仓库根目录）
+        #   node-version: 24 # 使用的 Node.js 版本
+        #   package-manager: pnpm@latest # 强制指定包管理器
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
-      - run: |
-          npm ci
-          npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
