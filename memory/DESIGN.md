@@ -118,6 +118,9 @@ Hover 时卡片通常从 `sm` → `md`，并 `translateY(-3px)`。
 | `.post-nav` | 上一篇 / 下一篇 |
 | `.reading-progress` | 顶部阅读进度线 |
 | `.filter-btn` | 博客标签筛选按钮 |
+| `now.astro` | `/now`：此刻正在 / 最近在做 / 最近在读 / 最近在写 |
+| `projects/[slug].astro` | 项目详情：目标、进展、技术栈、Quick facts、上下项目 |
+| `.now-item` / `.reading-list` | `/now` 内部列表项与阅读清单 |
 
 ---
 

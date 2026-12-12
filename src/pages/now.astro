@@ -1,0 +1,314 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { projectHref, projects, statusChip, statusLabel } from '@/data/projects';
+import { formatDate, getPublishedPosts, postHref, readingTime } from '@/lib/posts';
+import { site } from '@/lib/site';
+import { url } from '@/lib/url';
+
+const updated = '2026-12-12';
+const posts = (await getPublishedPosts()).slice(0, 3);
+const activeProjects = projects.filter(
+  (project) => project.status === 'building' || project.status === 'experiment',
+);
+
+const reading = [
+  {
+    title: '《设计中的设计》',
+    note: '重读，提醒自己设计首先是解决问题，而不只是好看。',
+  },
+  {
+    title: '《Refactoring UI》',
+    note: '随手翻，总能在间距、层级和颜色里捡到新东西。',
+  },
+  {
+    title: '一些关于排版与动效的博客',
+    note: '边读边记，希望慢慢变成自己的笔记。',
+  },
+];
+---
+
+<BaseLayout
+  title="Now"
+  description="zyyo 此刻正在做什么：最近在做的项目、在读的书，以及最近写下的文字。"
+>
+  <section class="page">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Now</span>
+        <h1>此刻，正在。</h1>
+        <p>
+          一个不太常更新的页面，用来说明我最近把时间花在了哪里。
+          它不追进度，只是留下一点当下的痕迹。
+        </p>
+        <div class="now-meta">
+          <span class="chip chip--mint">
+            <span class="status-dot" aria-hidden="true"></span>
+            正在迭代
+          </span>
+          <span class="mono text-sm">更新于 {updated}</span>
+        </div>
+      </div>
+
+      <div class="bento">
+        <div class="card card--mint span-2 row-2 now-intro">
+          <div class="card-head">
+            <span class="card-label">Focus</span>
+            <span class="status-dot" aria-label="在线"></span>
+          </div>
+          <div class="stack mt-auto" style="gap: 0.9rem">
+            <h2>把这个站点，再打磨一点点。</h2>
+            <p class="card-text">
+              最近的重心仍然是这个博客本身：让排版更耐读，让交互更顺手，
+              也让它慢慢长出更多可以停留的角落。
+            </p>
+            <div class="chips">
+              <span class="chip chip--mint">迭代 UI</span>
+              <span class="chip chip--mint">写文章</span>
+              <span class="chip chip--mint">做小实验</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card span-2">
+          <div class="card-head">
+            <span class="card-label">Building</span>
+            <a class="card-arrow" href={url('/projects')}>
+              全部项目
+              <Icon name="arrowRight" size={14} />
+            </a>
+          </div>
+          <h2 class="card-title">最近在做</h2>
+          <ul class="now-list mt-auto">
+            {
+              activeProjects.map((project) => (
+                <li>
+                  <a class="now-item" href={url(projectHref(project))}>
+                    <span class="now-icon">
+                      <Icon name={project.icon as any} size={18} />
+                    </span>
+                    <span class="now-item-body">
+                      <strong>{project.title}</strong>
+                      <span class="now-item-note">{project.description}</span>
+                    </span>
+                    <span class={`chip ${statusChip[project.status]}`}>
+                      {statusLabel[project.status]}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="card card--indigo span-2 row-2">
+          <div class="card-head">
+            <span class="card-label">Reading</span>
+            <Icon name="book" size={18} />
+          </div>
+          <h2 class="card-title">最近在读</h2>
+          <ul class="reading-list mt-auto">
+            {
+              reading.map((item) => (
+                <li>
+                  <strong>{item.title}</strong>
+                  <p>{item.note}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="card card--amber span-2">
+          <div class="card-head">
+            <span class="card-label">Writing</span>
+            <a class="card-arrow" href={url('/blog')}>
+              全部文章
+              <Icon name="arrowRight" size={14} />
+            </a>
+          </div>
+          <h2 class="card-title">最近在写</h2>
+          <ul class="now-list mt-auto">
+            {
+              posts.map((post) => (
+                <li>
+                  <a class="now-item" href={url(postHref(post))}>
+                    <span class="now-item-body">
+                      <strong>{post.data.title}</strong>
+                      <span class="now-item-note">
+                        {formatDate(post.data.pubDate)} · {readingTime(post.body)} min
+                      </span>
+                    </span>
+                    <Icon name="arrowRight" size={15} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="card card--ink span-2 quote-card">
+          <span class="card-label">A note to self</span>
+          <blockquote>“慢一点，<br />再慢一点。”</blockquote>
+          <p class="card-text">— 写给总想一次做完所有事的自己</p>
+        </div>
+
+        <div class="card span-2">
+          <span class="card-label">Say hi</span>
+          <h2 class="card-title">想聊聊？</h2>
+          <p class="card-text">
+            如果你也在做类似的尝试，或者只是路过想说声 hello，欢迎在 GitHub 找到我。
+          </p>
+          <div class="hero-actions mt-auto">
+            <a class="btn btn--primary" href={url('/about')}>
+              关于我
+              <Icon name="arrowRight" size={15} />
+            </a>
+            <a class="btn" href={site.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={15} />
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .now-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink-faint);
+  }
+
+  .now-meta .status-dot {
+    width: 6px;
+    height: 6px;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .now-intro h2 {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    letter-spacing: -0.03em;
+  }
+
+  .now-list,
+  .reading-list {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 0;
+    gap: 0.55rem;
+  }
+
+  .now-list li + li,
+  .reading-list li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .now-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-top: 0.55rem;
+    color: var(--ink-soft);
+    transition: color 0.2s;
+  }
+
+  .now-list li:first-child .now-item {
+    padding-top: 0;
+  }
+
+  .now-item:hover {
+    color: var(--ink);
+  }
+
+  .now-item > svg {
+    flex: none;
+    opacity: 0.5;
+    transition: transform 0.25s var(--ease), opacity 0.2s;
+  }
+
+  .now-item:hover > svg {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+
+  .now-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: color-mix(in oklab, var(--card-solid) 65%, transparent);
+    color: var(--ink);
+  }
+
+  .now-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .now-item-body strong {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .now-item-note {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--ink-faint);
+  }
+
+  .now-item .chip {
+    flex: none;
+    margin-left: auto;
+  }
+
+  .reading-list strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+
+  .reading-list p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .reading-list li {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .reading-list li:first-child {
+    padding-top: 0;
+  }
+
+  .reading-list li:last-child {
+    padding-bottom: 0;
+  }
+
+  .quote-card blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .quote-card .card-text {
+    color: rgba(244, 242, 238, 0.7);
+  }
+</style>

@@ -1,0 +1,223 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import {
+  projectHref,
+  projects,
+  statusChip,
+  statusLabel,
+  type Project,
+} from '@/data/projects';
+import { url } from '@/lib/url';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const index = projects.findIndex((item) => item.slug === project.slug);
+const prev = projects[(index - 1 + projects.length) % projects.length];
+const next = projects[(index + 1) % projects.length];
+---
+
+<BaseLayout title={project.title} description={project.description}>
+  <section class="page">
+    <div class="container">
+      <a class="back-link" href={url('/projects')}>
+        <Icon name="arrowRight" size={15} />
+        全部项目
+      </a>
+
+      <div class="page-head">
+        <div class="project-head">
+          <span class="project-icon">
+            <Icon name={project.icon as any} size={22} />
+          </span>
+          <span class="mono text-sm">{project.year}</span>
+          <span class={`chip ${statusChip[project.status]}`}>
+            {statusLabel[project.status]}
+          </span>
+        </div>
+        <h1>{project.title}</h1>
+        <p>{project.description}</p>
+        <div class="chips">
+          {project.tags.map((tag) => <span class="chip">{tag}</span>)}
+        </div>
+      </div>
+
+      <div class="bento">
+        <div class={`card card--${project.accent} span-2 row-2 goal-card`}>
+          <div class="card-head">
+            <span class="card-label">Goal</span>
+            <Icon name="compass" size={20} />
+          </div>
+          <div class="stack mt-auto" style="gap: 0.8rem">
+            <h2>想解决什么</h2>
+            <p class="card-text">{project.goal}</p>
+          </div>
+        </div>
+
+        <div class="card span-2">
+          <div class="card-head">
+            <span class="card-label">Progress</span>
+            <span class={`chip ${statusChip[project.status]}`}>
+              {statusLabel[project.status]}
+            </span>
+          </div>
+          <h2 class="card-title">走到哪一步了</h2>
+          <p class="card-text mt-auto">{project.progress}</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-label">Stack</span>
+            <Icon name="code" size={18} />
+          </div>
+          <div class="chips mt-auto">
+            {project.tags.map((tag) => <span class="chip chip--indigo">{tag}</span>)}
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-label">Quick facts</span>
+          <dl class="project-facts mt-auto">
+            <div>
+              <dt>年份</dt>
+              <dd>{project.year}</dd>
+            </div>
+            <div>
+              <dt>状态</dt>
+              <dd>{statusLabel[project.status]}</dd>
+            </div>
+            <div>
+              <dt>类型</dt>
+              <dd>个人项目</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card span-4 action-card">
+          <div>
+            <span class="card-label">Links</span>
+            <h2 class="card-title">想看得更仔细？</h2>
+            <p class="card-text">
+              项目还在生长，代码与笔记会持续更新。欢迎去仓库逛逛，或者回到列表看看别的。
+            </p>
+          </div>
+          <div class="hero-actions mt-auto">
+            <a class="btn btn--primary" href={project.href} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={15} />
+              访问项目
+            </a>
+            <a class="btn" href={url('/projects')}>
+              返回列表
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="项目导航">
+        <a href={url(projectHref(prev))}>
+          <span class="dir">← 上一个项目</span>
+          <span class="title">{prev.title}</span>
+        </a>
+        <a class="next" href={url(projectHref(next))}>
+          <span class="dir">下一个项目 →</span>
+          <span class="title">{next.title}</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .back-link {
+    margin-bottom: 1.5rem;
+  }
+
+  .project-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--ink-faint);
+  }
+
+  .project-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: color-mix(in oklab, var(--card-solid) 65%, transparent);
+    color: var(--ink);
+  }
+
+  .goal-card h2 {
+    font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+    letter-spacing: -0.03em;
+  }
+
+  .project-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+  }
+
+  .project-facts > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project-facts > div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .project-facts dt {
+    color: var(--ink-faint);
+  }
+
+  .project-facts dd {
+    color: var(--ink-soft);
+    text-align: right;
+  }
+
+  .action-card {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .action-card > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 52ch;
+  }
+
+  .action-card .hero-actions {
+    flex: none;
+  }
+
+  @media (max-width: 720px) {
+    .action-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
