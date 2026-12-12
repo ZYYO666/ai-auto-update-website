@@ -14,6 +14,17 @@
 
 ---
 
+## Iteration 1 · 2026-12-12
+
+- **目标**：补三个小而有感的交互——代码复制、可分享的标签筛选、回到顶部。
+- **完成**：
+  - **T-013** 文章代码块复制：`[...slug].astro` 把 `.prose pre` 包进 `.code-block`，注入原生复制按钮；悬停 / 聚焦才显形，复制成功显示「已复制」、失败「复制失败」，1.6s 后复位；触屏常显，`prefers-reduced-motion` 关闭过渡。样式见 `global.css` 的 `.code-block` / `.copy-code`。
+  - **T-014** 可分享标签筛选：`/blog` 用 `?tag=` 记录状态，加载时恢复、点击 `pushState`、`popstate` 后退可用；非法标签回退「全部」；空结果照旧提示。
+  - **T-015** 回到顶部：新增 `BackToTop.astro`（挂在 `BaseLayout`，全站可用），滚动超过 0.9 屏显形，`aria-label` 完整，reduced-motion 用 `auto`。
+  - 同步更新 `memory/DESIGN.md` 组件清单。
+- **验证**：`npm run check` 通过（0 errors / 0 warnings / 0 hints）；`npm run build` 通过（10 pages）。检查 `dist` 产物包含新脚本与 `.back-to-top`。
+- **下一步**：从 Now 领 T-016（视觉再打磨）；随后提升 T-017 `/now` 页与 T-018 项目详情页。T-047 可顺手给复制结果加 `aria-live` 播报。
+
 ## Iteration 0 · 2026-12-12
 
 - **目标**：从空仓库初始化 zyyo 博客，并建立可长期运行的外部记忆系统。

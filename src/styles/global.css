@@ -930,6 +930,61 @@ h4 {
   font-size: inherit;
 }
 
+.code-block {
+  position: relative;
+}
+
+.code-block pre {
+  margin: 0;
+}
+
+.copy-code {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  background: color-mix(in oklab, var(--card-solid) 82%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease), color 0.2s, border-color 0.2s;
+}
+
+.code-block:hover .copy-code,
+.copy-code:focus-visible,
+.copy-code.is-copied {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.copy-code:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+@media (hover: none) {
+  .copy-code {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-code {
+    transition: none;
+  }
+}
+
 .prose img {
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
@@ -1313,6 +1368,51 @@ h4 {
   height: 100%;
   width: 0;
   background: linear-gradient(90deg, var(--indigo), var(--accent), var(--violet));
+}
+
+.back-to-top {
+  position: fixed;
+  right: clamp(0.9rem, 3vw, 1.6rem);
+  bottom: clamp(0.9rem, 3vw, 1.6rem);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  color: var(--ink);
+  background: color-mix(in oklab, var(--card-solid) 88%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(0.5rem);
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease),
+    border-color 0.2s, box-shadow 0.2s;
+}
+
+.back-to-top svg {
+  transform: rotate(-90deg);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: opacity 0.01s;
+    transform: none;
+  }
 }
 
 .sr-only:focus-visible {

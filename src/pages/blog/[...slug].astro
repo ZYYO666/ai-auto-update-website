@@ -160,3 +160,38 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
     update();
   }
 </script>
+
+<script>
+  let timer: number | undefined;
+
+  for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+    pre.replaceWith(wrapper);
+    wrapper.appendChild(pre);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-code';
+    button.textContent = '复制';
+    button.setAttribute('aria-label', '复制代码');
+    wrapper.appendChild(button);
+
+    button.addEventListener('click', async () => {
+      const code = pre.querySelector('code')?.innerText ?? pre.innerText;
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = '已复制';
+      } catch {
+        button.textContent = '复制失败';
+      }
+      button.classList.add('is-copied');
+
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = '复制';
+        button.classList.remove('is-copied');
+      }, 1600);
+    });
+  }
+</script>

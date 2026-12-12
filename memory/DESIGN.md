@@ -117,7 +117,9 @@ Hover 时卡片通常从 `sm` → `md`，并 `translateY(-3px)`。
 | `.post-layout` / `.post-toc` | 文章正文 + 侧边目录 |
 | `.post-nav` | 上一篇 / 下一篇 |
 | `.reading-progress` | 顶部阅读进度线 |
-| `.filter-btn` | 博客标签筛选按钮 |
+| `.filter-btn` | 博客标签筛选按钮（`?tag=` 可分享） |
+| `.code-block` / `.copy-code` | 代码块包裹 + 悬停/聚焦出现的复制按钮 |
+| `BackToTop` / `.back-to-top` | 滚动超过一屏后出现的返回顶部圆钮 |
 
 ---
 

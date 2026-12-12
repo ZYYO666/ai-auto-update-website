@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button class="back-to-top" type="button" id="back-to-top" aria-label="回到顶部">
+  <Icon name="arrowRight" size={18} />
+</button>
+
+<script>
+  const button = document.getElementById('back-to-top');
+  if (button) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const update = () => {
+      const visible = window.scrollY > window.innerHeight * 0.9;
+      button.classList.toggle('is-visible', visible);
+      button.tabIndex = visible ? 0 : -1;
+    };
+
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => {
+            update();
+            ticking = false;
+          });
+        }
+      },
+      { passive: true },
+    );
+
+    button.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
+    });
+
+    update();
+  }
+</script>

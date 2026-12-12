@@ -51,8 +51,23 @@ const tags = tagCounts(posts);
   );
   const cards = Array.from(document.querySelectorAll<HTMLElement>('.post-card[data-tags]'));
   const empty = document.getElementById('no-results');
+  const valid = new Set(buttons.map((btn) => btn.dataset.filter ?? 'all'));
 
-  function apply(filter: string) {
+  function readTag(): string {
+    const tag = new URLSearchParams(window.location.search).get('tag') ?? 'all';
+    return valid.has(tag) ? tag : 'all';
+  }
+
+  function syncUrl(filter: string) {
+    const current = new URLSearchParams(window.location.search).get('tag') ?? 'all';
+    if (current === filter) return;
+    const u = new URL(window.location.href);
+    if (filter === 'all') u.searchParams.delete('tag');
+    else u.searchParams.set('tag', filter);
+    window.history.pushState({ tag: filter }, '', u);
+  }
+
+  function apply(filter: string, push = false) {
     let visible = 0;
     for (const card of cards) {
       const tags = (card.dataset.tags ?? '').split('|').filter(Boolean);
@@ -64,9 +79,14 @@ const tags = tagCounts(posts);
     for (const btn of buttons) {
       btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
     }
+    if (push) syncUrl(filter);
   }
 
   for (const btn of buttons) {
-    btn.addEventListener('click', () => apply(btn.dataset.filter ?? 'all'));
+    btn.addEventListener('click', () => apply(btn.dataset.filter ?? 'all', true));
   }
+
+  window.addEventListener('popstate', () => apply(readTag()));
+
+  apply(readTag());
 </script>
