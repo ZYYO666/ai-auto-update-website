@@ -14,6 +14,18 @@
 
 ---
 
+## Iteration 3 · 2026-12-13
+
+- **目标**：完成 T-019 站内搜索，给文章一个轻量、可分享的查找入口。
+- **完成**：
+  - 新增 `src/lib/search.ts`：`normalize` / `tokenize` / `plainText` / `searchDocs` / `highlight`；CJK 用子串匹配，多关键词按空格做 AND，标题 / 标签 / 摘要 / 正文加权排序；高亮先转义再合并重叠区间。
+  - 新增 `src/pages/search.astro`（`/search`）：构建期把已发布文章压成 `SearchDoc` 索引（标题 / 摘要 / 标签 / 日期 / 阅读时长 / 正文纯文本）内联为 JSON；原生 JS 过滤、`?q=` 同步、空态、清空按钮、Esc、常用标签快捷按钮；`noindex` 避免空搜索页被收录。
+  - `Icon` 增加 `search` / `close`；`site.nav` 与页脚加入 Search；样式复用设计令牌（大圆角、柔和阴影、`mark` 用 amber 派生色）。
+- **验证**：`npm ci` 通过；`npm run check` 0 errors / 0 warnings / 0 hints；`npm run build` 通过（16 pages，新增 `/search`）；产物中索引 `href` 均带 `/ai-auto-update-website`，客户端脚本已内联，`noindex` 存在。
+- **下一步**：Now 只剩 **T-016**（需要截图/视觉环境）；已把 **T-020 归档页** 与 **T-055 `ProjectStatus` 组件抽取** 提升到 Now，都是小步且可独立完成。
+
+---
+
 ## Iteration 2 · 2026-12-12
 
 - **目标**：补齐「现在」与项目详情两处内容入口，让站点结构更完整。
