@@ -32,6 +32,10 @@ export function formatDateISO(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
+export function formatMonthDay(date: Date): string {
+  return `${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+}
+
 /** Sort posts: pinned first, then newest. */
 export function sortPosts(posts: Post[]): Post[] {
   return [...posts].sort((a, b) => {

@@ -14,6 +14,17 @@
 
 ---
 
+## Iteration 5 · 2026-12-15
+
+- **目标**：完成内容校验脚本子步，并把归档页日期格式化收敛到公共工具。
+- **完成**：
+  - **T-063** 新增 `scripts/lint-content.mjs` 与 `npm run lint:content`：扫描 `src/content/blog/**/*.{md,mdx}`，检查重复文章 id、空 title / description / pubDate、非法日期、未来 pubDate、updatedDate 早于 pubDate；`prebuild` 自动运行，问题在构建前直接报错并列出文件。
+  - **T-069** `src/lib/posts.ts` 新增 `formatMonthDay()`，`archive.astro` 移除本地 `monthDay` 并复用。
+- **验证**：`npm ci` 通过；`npm run lint:content` 通过（5 篇文章）；临时插入空描述 + 未来日期文章确认脚本以非零退出并报出 2 个问题；`npm run check` 0 errors / 0 warnings / 0 hints；`npm run build` 通过（17 pages，prebuild 已自动执行）。
+- **下一步**：Now 剩 **T-016**（需要截图/视觉环境）与 **T-026 可访问性审计**；建议下次先做 T-026 的首页 + 文章页（静态可检查，无需截图），再挑一个 Next 小项。
+
+---
+
 ## Iteration 4 · 2026-12-15
 
 - **目标**：清掉 Now 里两个可独立完成的小任务：归档页与项目状态组件抽取。
