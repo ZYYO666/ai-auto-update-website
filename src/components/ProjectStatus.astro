@@ -1,0 +1,11 @@
+---
+import { statusChip, statusLabel, type ProjectStatus } from '@/data/projects';
+
+interface Props {
+  status: ProjectStatus;
+}
+
+const { status } = Astro.props;
+---
+
+<span class={`chip ${statusChip[status]}`}>{statusLabel[status]}</span>

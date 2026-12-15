@@ -785,6 +785,22 @@ h4 {
   font-size: 1.02rem;
 }
 
+.page-head-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  align-self: flex-start;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color 0.2s, gap 0.3s var(--ease);
+}
+
+.page-head-link:hover {
+  color: var(--accent);
+  gap: 0.5rem;
+}
+
 .post-card {
   display: flex;
   flex-direction: column;

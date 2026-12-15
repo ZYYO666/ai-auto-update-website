@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/Icon.astro';
-import { projectHref, projects, statusChip, statusLabel } from '@/data/projects';
+import ProjectStatus from '@/components/ProjectStatus.astro';
+import { projectHref, projects } from '@/data/projects';
 import { url } from '@/lib/url';
 
 const sizes = ['span-2 row-2', 'span-2', 'span-1', 'span-1'];
@@ -32,9 +33,7 @@ const sizes = ['span-2 row-2', 'span-2', 'span-1', 'span-1'];
                 <span class="project-icon">
                   <Icon name={project.icon as any} size={22} />
                 </span>
-                <span class={`chip ${statusChip[project.status]}`}>
-                  {statusLabel[project.status]}
-                </span>
+                <ProjectStatus status={project.status} />
               </div>
 
               <div class="project-body mt-auto">

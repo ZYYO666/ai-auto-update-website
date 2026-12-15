@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/Icon.astro';
+import ProjectStatus from '@/components/ProjectStatus.astro';
 import {
   projectHref,
   projects,
-  statusChip,
   statusLabel,
   type Project,
 } from '@/data/projects';
@@ -41,9 +41,7 @@ const next = projects[(index + 1) % projects.length];
             <Icon name={project.icon as any} size={22} />
           </span>
           <span class="mono text-sm">{project.year}</span>
-          <span class={`chip ${statusChip[project.status]}`}>
-            {statusLabel[project.status]}
-          </span>
+          <ProjectStatus status={project.status} />
         </div>
         <h1>{project.title}</h1>
         <p>{project.description}</p>
@@ -67,9 +65,7 @@ const next = projects[(index + 1) % projects.length];
         <div class="card span-2">
           <div class="card-head">
             <span class="card-label">Progress</span>
-            <span class={`chip ${statusChip[project.status]}`}>
-              {statusLabel[project.status]}
-            </span>
+            <ProjectStatus status={project.status} />
           </div>
           <h2 class="card-title">走到哪一步了</h2>
           <p class="card-text mt-auto">{project.progress}</p>
