@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PostCard from '@/components/PostCard.astro';
+import Icon from '@/components/Icon.astro';
 import { getPublishedPosts, tagCounts } from '@/lib/posts';
+import { url } from '@/lib/url';
 
 const posts = await getPublishedPosts();
 const tags = tagCounts(posts);
@@ -19,6 +21,10 @@ const tags = tagCounts(posts);
         <p>
           关于设计、代码和日常实验的一些记录。共 {posts.length} 篇，按心情和时间排列。
         </p>
+        <a class="page-head-link" href={url('/archive')}>
+          全部归档
+          <Icon name="arrowRight" size={14} />
+        </a>
       </div>
 
       <div class="tag-filter" role="group" aria-label="按标签筛选文章">

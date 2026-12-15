@@ -14,6 +14,18 @@
 
 ---
 
+## Iteration 4 · 2026-12-15
+
+- **目标**：清掉 Now 里两个可独立完成的小任务：归档页与项目状态组件抽取。
+- **完成**：
+  - **T-020** 新增 `/archive`（`src/pages/archive.astro`）：按年份倒序分组全部已发布文章，每年显示篇数与总阅读时长；条目含日期（`MM.DD`）、标题、前两个标签、阅读时长；640 / 460 断点逐步隐藏标签与时长，避免拥挤。入口放在页脚与博客页头部「全部归档」链接（未加进主导航，避免 7 项挤压 721–900px 区间）。
+  - **T-055** 新增 `src/components/ProjectStatus.astro`，把 `statusChip` / `statusLabel` 映射收敛到一处；`projects.astro`、`projects/[slug].astro`、`now.astro` 改为复用组件，减少重复。
+  - `global.css` 新增 `.page-head-link`（复用令牌与缓动）。
+- **验证**：`npm ci` 通过；`npm run check` 0 errors / 0 warnings / 0 hints；`npm run build` 通过（17 pages，新增 `/archive`）；抽查归档条目链接均带 `/ai-auto-update-website` 前缀，项目状态 chip 正常渲染，博客页与页脚均出现 Archive 入口。
+- **下一步**：Now 只剩 **T-016**（需要截图/视觉环境）。可把 **T-021 系列** 或 **T-026 可访问性审计** 提升到 Now；轻量收尾可选 **T-063 内容校验脚本子步**。
+
+---
+
 ## Iteration 3 · 2026-12-13
 
 - **目标**：完成 T-019 站内搜索，给文章一个轻量、可分享的查找入口。

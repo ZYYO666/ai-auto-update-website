@@ -1,0 +1,208 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import {
+  formatDateISO,
+  getPublishedPosts,
+  postHref,
+  readingTime,
+  type Post,
+} from '@/lib/posts';
+import { url } from '@/lib/url';
+
+const posts = (await getPublishedPosts()).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+
+const byYear = new Map<number, Post[]>();
+for (const post of posts) {
+  const year = post.data.pubDate.getFullYear();
+  const list = byYear.get(year) ?? [];
+  list.push(post);
+  byYear.set(year, list);
+}
+
+const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
+const totalMinutes = posts.reduce((sum, post) => sum + readingTime(post.body), 0);
+
+function monthDay(date: Date): string {
+  return `${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+}
+---
+
+<BaseLayout
+  title="Archive"
+  description="zyyo 的全部文章，按年份归档，方便顺着时间慢慢往回翻。"
+>
+  <section class="page">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Archive</span>
+        <h1>所有写下的。</h1>
+        <p>
+          把文章按年份排开，方便回头翻一翻。共 {posts.length} 篇，约 {totalMinutes} 分钟。
+        </p>
+      </div>
+
+      <div class="archive">
+        {
+          years.map(([year, items]) => {
+            const minutes = items.reduce((sum, post) => sum + readingTime(post.body), 0);
+            return (
+              <section class="card archive-year" aria-labelledby={`year-${year}`}>
+                <header class="archive-head">
+                  <h2 id={`year-${year}`} class="archive-year-num">
+                    {year}
+                  </h2>
+                  <div class="archive-stats">
+                    <span class="chip">{items.length} 篇</span>
+                    <span class="chip">{minutes} min</span>
+                  </div>
+                </header>
+                <ul class="archive-list">
+                  {items.map((post) => (
+                    <li class="archive-item">
+                      <a href={url(postHref(post))}>
+                        <time datetime={formatDateISO(post.data.pubDate)}>
+                          {monthDay(post.data.pubDate)}
+                        </time>
+                        <span class="archive-title">{post.data.title}</span>
+                        <span class="archive-tags">
+                          {post.data.tags.slice(0, 2).map((tag) => (
+                            <span class="chip">{tag}</span>
+                          ))}
+                        </span>
+                        <span class="archive-read">{readingTime(post.body)} min</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })
+        }
+      </div>
+
+      <div class="archive-foot">
+        <a class="btn" href={url('/blog')}>
+          回到博客
+          <Icon name="arrowRight" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .archive {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.9rem, 2vw, 1.2rem);
+  }
+
+  .archive-year:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+    border-color: var(--line);
+  }
+
+  .archive-year:hover::after {
+    opacity: 0;
+  }
+
+  .archive-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .archive-year-num {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .archive-stats {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .archive-list {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .archive-item + .archive-item {
+    border-top: 1px solid var(--line);
+  }
+
+  .archive-item a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 0.2rem;
+    color: var(--ink-soft);
+    transition: color 0.2s;
+  }
+
+  .archive-item a:hover {
+    color: var(--ink);
+  }
+
+  .archive-item time {
+    flex: none;
+    width: 3.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+
+  .archive-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .archive-tags {
+    display: flex;
+    flex: none;
+    gap: 0.35rem;
+  }
+
+  .archive-read {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+  }
+
+  .archive-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .archive-tags {
+      display: none;
+    }
+  }
+
+  @media (max-width: 460px) {
+    .archive-read {
+      display: none;
+    }
+
+    .archive-item a {
+      gap: 0.7rem;
+    }
+  }
+</style>

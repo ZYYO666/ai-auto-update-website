@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/Icon.astro';
-import { projectHref, projects, statusChip, statusLabel } from '@/data/projects';
+import ProjectStatus from '@/components/ProjectStatus.astro';
+import { projectHref, projects } from '@/data/projects';
 import { formatDate, getPublishedPosts, postHref, readingTime } from '@/lib/posts';
 import { site } from '@/lib/site';
 import { url } from '@/lib/url';
@@ -91,9 +92,7 @@ const reading = [
                       <strong>{project.title}</strong>
                       <span class="now-item-note">{project.description}</span>
                     </span>
-                    <span class={`chip ${statusChip[project.status]}`}>
-                      {statusLabel[project.status]}
-                    </span>
+                    <ProjectStatus status={project.status} />
                   </a>
                 </li>
               ))
