@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/Icon.astro';
 import {
   formatDateISO,
+  formatMonthDay,
   getPublishedPosts,
   postHref,
   readingTime,
@@ -24,10 +25,6 @@ for (const post of posts) {
 
 const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
 const totalMinutes = posts.reduce((sum, post) => sum + readingTime(post.body), 0);
-
-function monthDay(date: Date): string {
-  return `${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
-}
 ---
 
 <BaseLayout
@@ -64,7 +61,7 @@ function monthDay(date: Date): string {
                     <li class="archive-item">
                       <a href={url(postHref(post))}>
                         <time datetime={formatDateISO(post.data.pubDate)}>
-                          {monthDay(post.data.pubDate)}
+                          {formatMonthDay(post.data.pubDate)}
                         </time>
                         <span class="archive-title">{post.data.title}</span>
                         <span class="archive-tags">
