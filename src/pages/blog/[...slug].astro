@@ -61,7 +61,7 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
             <Icon name="calendar" size={14} />
             <time datetime={formatDateISO(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
           </span>
-          <span>·</span>
+          <span aria-hidden="true">·</span>
           <span>
             <Icon name="clock" size={14} />
             {minutes} min read
@@ -69,7 +69,7 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
           {
             post.data.updatedDate && (
               <>
-                <span>·</span>
+                <span aria-hidden="true">·</span>
                 <span>更新于 {formatDate(post.data.updatedDate)}</span>
               </>
             )
