@@ -66,7 +66,7 @@ const indexJson = JSON.stringify(docs).replace(/</g, '\\u003c');
 
       <div class="search-status">
         <p id="search-count" role="status" aria-live="polite">共 {posts.length} 篇文章</p>
-        <div class="search-tips" aria-label="常用标签">
+        <div class="search-tips" role="group" aria-label="常用标签">
           {
             tags.map(({ tag }) => (
               <button class="search-tip" type="button" data-tag={tag}>
@@ -215,6 +215,8 @@ const indexJson = JSON.stringify(docs).replace(/</g, '\\u003c');
 
   .search-box:focus-within {
     border-color: color-mix(in oklab, var(--indigo) 45%, var(--line-strong));
+    outline: 2px solid var(--indigo);
+    outline-offset: 3px;
     box-shadow: var(--shadow-md);
   }
 
