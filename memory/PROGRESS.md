@@ -14,6 +14,19 @@
 
 ---
 
+## Iteration 7 · 2026-12-16
+
+- **目标**：完成 **T-079** 其余页面可访问性复核（搜索 / 归档 / Now / 项目 / About / 404）。
+- **完成**：
+  - `now.astro`、`about.astro` 的 `status-dot` 统一：在线点补 `role="img"`，About 纯装饰点补 `aria-hidden="true"`；`now.astro` 文章元信息装饰 `·` 补 `aria-hidden`。
+  - `search.astro`：「常用标签」容器补 `role="group"`；搜索框 `:focus-within` 增加与全局一致的 `2px var(--indigo)` 焦点描边（原输入 `outline: none` 只剩弱边框）。
+  - `404.astro` 标题由 `h2` 改为唯一 `h1`。
+  - 复核通过、无需改动：归档页年份 `section` + `aria-labelledby`、列表链接与对比度；项目列表 / 详情页上下导航 `aria-label`、状态 chip、`dl` 语义；Now / About / 404 标题层级（修正后）、focus-visible 与 skip link。
+- **验证**：`npm ci` 通过；`npm run check` 0 errors / 0 warnings / 0 hints；`npm run build` 通过（17 pages）；产物确认 `status-dot` 角色属性、`search-tips role="group"`、搜索焦点描边、404 `h1` 与 `aria-hidden` 分隔符均已输出。
+- **下一步**：Now 已提升 **T-080**（首页 Archive 卡片可点）与 **T-084**（对比度断言脚本），另新增 T-086 外链新窗口提示 / T-087 404 forced-colors 回退；T-016 仍待视觉环境。
+
+---
+
 ## Iteration 6 · 2026-12-16
 
 - **目标**：推进 **T-026 可访问性审计**，先覆盖首页 + 文章页两个高频页的静态可查项。

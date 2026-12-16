@@ -55,7 +55,7 @@ const reading = [
         <div class="card card--mint span-2 row-2 now-intro">
           <div class="card-head">
             <span class="card-label">Focus</span>
-            <span class="status-dot" aria-label="在线"></span>
+            <span class="status-dot" role="img" aria-label="在线"></span>
           </div>
           <div class="stack mt-auto" style="gap: 0.9rem">
             <h2>把这个站点，再打磨一点点。</h2>
@@ -135,7 +135,7 @@ const reading = [
                     <span class="now-item-body">
                       <strong>{post.data.title}</strong>
                       <span class="now-item-note">
-                        {formatDate(post.data.pubDate)} · {readingTime(post.body)} min
+                        {formatDate(post.data.pubDate)} <span aria-hidden="true">·</span> {readingTime(post.body)} min
                       </span>
                     </span>
                     <Icon name="arrowRight" size={15} />
