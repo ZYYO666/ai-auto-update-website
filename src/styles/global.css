@@ -20,7 +20,7 @@
   --card-solid: #ffffff;
   --ink: #1b1a17;
   --ink-soft: #57534b;
-  --ink-faint: #8b857a;
+  --ink-faint: #6e6a61;
   --line: rgba(27, 26, 23, 0.09);
   --line-strong: rgba(27, 26, 23, 0.16);
 
@@ -58,7 +58,7 @@
   --card-solid: #1a1a20;
   --ink: #f4f2ee;
   --ink-soft: #b7b3aa;
-  --ink-faint: #7c786f;
+  --ink-faint: #8a857b;
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
 

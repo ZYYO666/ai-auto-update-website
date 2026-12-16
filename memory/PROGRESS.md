@@ -14,6 +14,20 @@
 
 ---
 
+## Iteration 6 · 2026-12-16
+
+- **目标**：推进 **T-026 可访问性审计**，先覆盖首页 + 文章页两个高频页的静态可查项。
+- **完成**：
+  - **T-026（首页 + 文章页部分）**：
+    - `--ink-faint` 对比度不足（浅色 ~3.6:1、深色 ~4.1:1）。浅色 `#8b857a → #6e6a61`、深色 `#7c786f → #8a857b`，实测浅色 4.77 / 5.30、深色 5.32 / 4.91（bg / card），全部 ≥4.5:1；同步 `DESIGN.md` 令牌表。
+    - 首页「Now」卡片的 `.status-dot` 只有 `aria-label`、无 `role`，屏幕阅读器不播报；补 `role="img"`。
+    - 文章页 `.post-meta` 的装饰性 `·` 分隔符之前会被读出，补 `aria-hidden="true"`。
+  - 复核通过、无需改动：skip link、`main` / `header` / `footer` landmark、导航 `aria-label` + `aria-current`、图标按钮 `aria-label`（GitHub / 主题 / 菜单 / 回到顶部）、TOC `aria-label`、翻页 `aria-label`、`Icon` 统一 `aria-hidden`、`:focus-visible` 描边、reduced-motion 兜底。
+- **验证**：`npm ci` 通过；`npm run check` 0 errors / 0 warnings / 0 hints；`npm run build` 通过（17 pages）；产物确认 `status-dot role="img"`、`·` 带 `aria-hidden`、CSS 含新令牌值。
+- **下一步**：**T-079** 把可访问性复核扩展到其余页面（搜索 / 归档 / Now / 项目 / About / 404）；随后可挑 **T-080**（首页 Archive 卡可点）或 **T-084**（对比度断言脚本）。
+
+---
+
 ## Iteration 5 · 2026-12-15
 
 - **目标**：完成内容校验脚本子步，并把归档页日期格式化收敛到公共工具。
