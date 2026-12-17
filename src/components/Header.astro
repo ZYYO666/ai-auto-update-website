@@ -33,8 +33,8 @@ const pathname = Astro.url.pathname;
         href={site.github}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="GitHub"
-        title="GitHub"
+        aria-label="GitHub（新窗口打开）"
+        title="GitHub（新窗口打开）"
       >
         <Icon name="github" />
       </a>
@@ -63,7 +63,7 @@ const pathname = Astro.url.pathname;
         </a>
       ))
     }
-    <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only">（新窗口打开）</span></a>
   </nav>
 </header>
 

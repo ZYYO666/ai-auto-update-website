@@ -11,9 +11,10 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "prebuild": "npm run lint:content && npm run lint:contrast",
+    "prebuild": "npm run lint",
     "preview": "astro preview",
     "check": "astro check",
+    "lint": "npm run lint:content && npm run lint:contrast",
     "lint:content": "node scripts/lint-content.mjs",
     "lint:contrast": "node scripts/check-contrast.mjs",
     "astro": "astro"
