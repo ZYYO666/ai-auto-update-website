@@ -128,7 +128,7 @@ const shipped = projects.filter((p) => p.status === 'building' || p.status === '
           <div class="link-list mt-auto">
             <a href={site.github} target="_blank" rel="noopener noreferrer">
               <Icon name="github" size={17} />
-              GitHub
+              GitHub<span class="sr-only">（新窗口打开）</span>
               <Icon name="arrowUpRight" size={14} class="link-arrow" />
             </a>
             <a href={url('/rss.xml')}>

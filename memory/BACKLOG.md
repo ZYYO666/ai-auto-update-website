@@ -16,8 +16,6 @@
   - 验收：截图对比（如可行）、深色模式无突兀色差。
   - > Iteration 2 未做：需要截图对比，留到有视觉环境时再动。
 
-- [ ] **T-086 外链新窗口提示**：为 `target="_blank"` 的 GitHub / 项目链接补「新窗口打开」的可感知说明，统一 Header / Footer / About / 项目详情。
-
 ---
 
 ## Next — Now 清空后按兴趣提升
@@ -61,17 +59,21 @@
 - [ ] **T-077 `lint:content` 严格模式**：增加未知标签 / 重复标题检查（带白名单开关）。
 - [ ] **T-078 内容报告 JSON**：构建时输出文章数、标签分布、最新更新，供未来健康看板使用。
 - [ ] **T-082 写短文**：记录这次可访问性审计的检查清单与取舍（对比度令牌、装饰分隔符）。
-- [ ] **T-085 卡片 focus-visible 光晕**：键盘聚焦卡片时给出与 hover 一致的描边高光，提升键盘可感知性。
 - [ ] **T-088 About 事实列表窄屏复核**：检查 340px 宽度下 `dl` 的 `dt` / `dd` 是否挤压或换行失衡。
 - [ ] **T-089 卡片 hover 光晕统一**：`.post-card` / `.post-nav` 目前只换边框与位移，复核是否与 `.card` 的柔和高光一致。
 - [ ] **T-090 `/archive?year=` 年份定位**：支持 URL 参数滚动到指定年份区块，便于分享某一年归档。
 - [ ] **T-091 写短文**：记录对比度令牌与自动断言脚本如何防止回归。
 - [ ] **T-092 `lint:contrast` 扩展到强调色**：补查 `--accent` / `--indigo` / `--mint` 等 chip 文字在 soft 背景上的对比度。
 - [ ] **T-093 `check-contrast` 支持 `--json`**：输出结构化对比度结果，供未来站点健康看板使用。
-- [ ] **T-094 统一 `npm run lint`**：把 `lint:content` 与 `lint:contrast` 收敛成一个总入口，prebuild 调用它。
 - [ ] **T-095 首页 Archive 数字微动效**：进入时数字轻微滚动/淡入，克制且尊重 reduced-motion。
 
----
+- [ ] **T-096 外链提示构建断言**：在构建后扫描 `dist/`，断言所有 `target="_blank"` 链接都含新窗口提示（`sr-only` 或 `aria-label`）。
+- [ ] **T-097 Footer 外链图标化**：给页脚 GitHub / RSS 补小图标或统一外链样式，检查 460px 下换行节奏。
+- [ ] **T-098 写短文**：记录外链新窗口提示与 `sr-only` 方案的选择（为什么不用 title / 图标）。
+- [ ] **T-099 卡片焦点态对比度复核**：深色模式下检查 `.card:focus-visible` 描边与光晕是否足够可辨。
+- [ ] **T-100 抽取 `ExternalLink` 组件**：把 `target="_blank"` + `rel` + `sr-only` 提示收敛为可选组件或工具，减少重复。
+- [ ] **T-101 `lint` 失败输出统一**：让两个校验脚本共享简洁的通过 / 失败前缀与退出码约定。
+- [ ] **T-102 首页卡片键盘漫游微动效**：Tab 经过可点卡片时给 `.card-arrow` 一点点位移反馈，尊重 reduced-motion。
 
 ## Later — 有价值但先别急
 
@@ -153,3 +155,6 @@
 - [x] **T-081** 首页 Now 卡片链接补 `aria-label="Now · 此刻正在"`，可访问名称不再念出整卡文案
 - [x] **T-083** DESIGN.md 可访问性红线补充装饰分隔符 `aria-hidden` 约定与强制色彩回退说明
 - [x] **T-087** 404 渐变 `.code` 在 `forced-colors: active` 下回退 `CanvasText`，透明文字不再消失
+- [x] **T-086** 外链新窗口提示：Header / Footer / 首页 / Now / About / 项目详情 7 处 `target="_blank"` 补 `sr-only` 或 `aria-label` 说明，DESIGN.md 记入约定
+- [x] **T-085** 卡片 focus-visible 光晕：`.card:focus-visible` 与 hover 一致（位移、阴影、描边、高光），保留大圆角
+- [x] **T-094** 统一 `npm run lint`：`lint:content` + `lint:contrast` 汇总，`prebuild` 调用

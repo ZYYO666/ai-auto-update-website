@@ -144,6 +144,7 @@ Hover 时卡片通常从 `sm` → `md`，并 `translateY(-3px)`。
 - 正文与背景对比度尽可能 ≥ 4.5:1；浅色 `--ink-faint` 只用于辅助小字。
 - 页面有 skip link（`跳到主要内容`）。
 - 导航当前页用 `aria-current="page"`。
+- 外链 `target="_blank"` 要补新窗口提示：图标链接写进 `aria-label`，可见文字链接内附 `<span class="sr-only">（新窗口打开）</span>`。
 
 ---
 

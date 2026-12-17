@@ -14,6 +14,16 @@
 
 ---
 
+## Iteration 10 · 2026-12-17
+
+- **目标**：清掉 Now 的 **T-086 外链提示**，并顺手完成 Next 里的 **T-085 卡片焦点光晕** 与 **T-094 统一 lint 入口**。
+- **完成**：
+  - **T-086** 全部 7 处 `target="_blank"` 外链统一补新窗口提示：Header 图标链接 `aria-label` / `title` 改为 `GitHub（新窗口打开）`；Header 移动端、Footer、首页 Elsewhere、`/now`、`/about`、项目详情在链接文字内附 `<span class="sr-only">（新窗口打开）</span>`；约定写进 `memory/DESIGN.md` 可访问性红线。
+  - **T-085** `src/styles/global.css` 增加 `.card:focus-visible`：与 hover 一致的位移、`--shadow-md`、`--line-strong` 描边与 `::after` 高光，并恢复 `border-radius: var(--radius)` 避免被全局 focus 样式改成 4px。
+  - **T-094** `package.json` 新增 `npm run lint`（顺序执行 `lint:content` 与 `lint:contrast`），`prebuild` 改为 `npm run lint`。
+- **验证**：`npm ci` 通过；`npm run lint` 通过（内容 5 篇 + 对比度 12 组）；`npm run check` 0 errors / 0 warnings / 0 hints；`npm run build` 通过（17 pages）；产物确认首页 / about / now / 项目详情均含「（新窗口打开）」提示、Header 图标 `aria-label` 已更新。
+- **下一步**：Now 仅剩 **T-016**（需视觉环境）。建议下次从 Next 提升一条，例如 **T-092**（对比度扩展到强调色 chip）、**T-095**（Archive 数字微动效）或 **T-057**（Now 呼吸指示）；先挑无视觉依赖的。
+
 ## Iteration 9 · 2026-12-17
 
 - **目标**：清掉 Now 里三个无视觉依赖的小任务（可访问名称、设计约定文档、强制色彩回退）。

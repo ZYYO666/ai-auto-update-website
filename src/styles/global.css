@@ -471,8 +471,16 @@ h4 {
   border-color: var(--line-strong);
 }
 
-.card:hover::after {
+.card:hover::after,
+.card:focus-visible::after {
   opacity: 1;
+}
+
+.card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--line-strong);
+  border-radius: var(--radius);
 }
 
 .card-head {
