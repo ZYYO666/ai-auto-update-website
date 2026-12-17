@@ -16,10 +16,7 @@
   - 验收：截图对比（如可行）、深色模式无突兀色差。
   - > Iteration 2 未做：需要截图对比，留到有视觉环境时再动。
 
-- [ ] **T-081 Now 卡片可访问名称精简**：整卡链接当前会读出全部文案，用 `aria-label` 收敛为「Now · 此刻正在」。
-- [ ] **T-083 装饰分隔符统一约定**：把 `·` 等装饰性文本的 `aria-hidden` 约定写进 DESIGN，避免新页面遗漏。
 - [ ] **T-086 外链新窗口提示**：为 `target="_blank"` 的 GitHub / 项目链接补「新窗口打开」的可感知说明，统一 Header / Footer / About / 项目详情。
-- [ ] **T-087 404 渐变数字强制色彩回退**：`forced-colors: active` 下给 `.code` 补可读前景色，避免透明文字消失。
 
 ---
 
@@ -153,3 +150,6 @@
 - [x] **T-079** 其余页面可访问性复核：Now / About 状态点补 `role="img"` 或 `aria-hidden`，Now 装饰 `·` 隐藏，搜索标签组补 `role="group"` 与输入区焦点描边，404 补唯一 `h1`
 - [x] **T-080** 首页 Archive 卡片可点：整卡链接到 `/archive`，头部补箭头提示
 - [x] **T-084** 对比度断言脚本：`scripts/check-contrast.mjs` / `npm run lint:contrast`，断言 12 组文字/背景对比度 ≥4.5:1，接入 prebuild
+- [x] **T-081** 首页 Now 卡片链接补 `aria-label="Now · 此刻正在"`，可访问名称不再念出整卡文案
+- [x] **T-083** DESIGN.md 可访问性红线补充装饰分隔符 `aria-hidden` 约定与强制色彩回退说明
+- [x] **T-087** 404 渐变 `.code` 在 `forced-colors: active` 下回退 `CanvasText`，透明文字不再消失

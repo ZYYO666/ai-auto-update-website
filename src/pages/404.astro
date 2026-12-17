@@ -55,4 +55,12 @@ import { url } from '@/lib/url';
     background-clip: text;
     color: transparent;
   }
+
+  @media (forced-colors: active) {
+    .code {
+      background: none;
+      -webkit-text-fill-color: CanvasText;
+      color: CanvasText;
+    }
+  }
 </style>
