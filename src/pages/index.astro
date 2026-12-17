@@ -67,13 +67,18 @@ const shipped = projects.filter((p) => p.status === 'building' || p.status === '
           </div>
         </a>
 
-        <div class="card card--amber">
-          <span class="card-label">Archive</span>
+        <a class="card card--amber" href={url('/archive')}>
+          <div class="card-head">
+            <span class="card-label">Archive</span>
+            <span class="card-arrow" aria-hidden="true">
+              <Icon name="arrowRight" size={14} />
+            </span>
+          </div>
           <div class="mt-auto">
             <div class="stat-num">{posts.length}</div>
             <p class="card-text">篇文章 · {shipped} 个项目进行中</p>
           </div>
-        </div>
+        </a>
 
         <div class="card">
           <span class="card-label">Stack</span>

@@ -14,6 +14,17 @@
 
 ---
 
+## Iteration 8 · 2026-12-17
+
+- **目标**：清掉 Now 里两个可独立完成的小任务：首页 Archive 卡片可点 + 对比度断言脚本。
+- **完成**：
+  - **T-080** `src/pages/index.astro` 的 Archive 卡片由 `div` 改为 `<a href={url('/archive')}>`，整卡可点；头部补 `card-head` 与 `card-arrow` 箭头提示（装饰箭头 `aria-hidden`）。
+  - **T-084** 新增 `scripts/check-contrast.mjs` 与 `npm run lint:contrast`：解析 `global.css` 浅/深色 `:root` 中的 `--ink` / `--ink-soft` / `--ink-faint` 与 `--bg` / `--card`，按 WCAG 相对亮度断言 12 组对比度全部 ≥4.5:1；接入 `prebuild`（`lint:content && lint:contrast`）。
+- **验证**：`npm ci` 通过；`npm run lint:contrast` 通过（12 组，最低为浅色 `--ink-faint` on `--bg` 4.77:1）；`npm run check` 0 errors / 0 warnings / 0 hints；`npm run build` 通过（17 pages，prebuild 两项校验自动执行）；产物 `dist/index.html` 确认 Archive 卡片输出 `/ai-auto-update-website/archive` 链接。
+- **下一步**：Now 只剩 **T-016**（需要截图/视觉环境）；已从 Next 提升 **T-081**（Now 卡片可访问名称精简）、**T-083**（装饰分隔符约定写进 DESIGN）、**T-086**（外链新窗口提示）到 Now，都可在无视觉环境下完成。
+
+---
+
 ## Iteration 7 · 2026-12-16
 
 - **目标**：完成 **T-079** 其余页面可访问性复核（搜索 / 归档 / Now / 项目 / About / 404）。

@@ -11,10 +11,11 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "prebuild": "npm run lint:content",
+    "prebuild": "npm run lint:content && npm run lint:contrast",
     "preview": "astro preview",
     "check": "astro check",
     "lint:content": "node scripts/lint-content.mjs",
+    "lint:contrast": "node scripts/check-contrast.mjs",
     "astro": "astro"
   },
   "dependencies": {

@@ -16,8 +16,10 @@
   - 验收：截图对比（如可行）、深色模式无突兀色差。
   - > Iteration 2 未做：需要截图对比，留到有视觉环境时再动。
 
-- [ ] **T-080 首页 Archive 卡片可点**：目前只显示篇数不可点，整卡链接到 `/archive`。
-- [ ] **T-084 对比度断言脚本**：解析 `global.css` 关键令牌，构建前断言文字/背景对比度 ≥4.5:1。
+- [ ] **T-081 Now 卡片可访问名称精简**：整卡链接当前会读出全部文案，用 `aria-label` 收敛为「Now · 此刻正在」。
+- [ ] **T-083 装饰分隔符统一约定**：把 `·` 等装饰性文本的 `aria-hidden` 约定写进 DESIGN，避免新页面遗漏。
+- [ ] **T-086 外链新窗口提示**：为 `target="_blank"` 的 GitHub / 项目链接补「新窗口打开」的可感知说明，统一 Header / Footer / About / 项目详情。
+- [ ] **T-087 404 渐变数字强制色彩回退**：`forced-colors: active` 下给 `.code` 补可读前景色，避免透明文字消失。
 
 ---
 
@@ -61,13 +63,16 @@
 - [ ] **T-076 `lint-content` 解析抽模块**：把 frontmatter 解析抽成可测试函数，覆盖引号与冒号。
 - [ ] **T-077 `lint:content` 严格模式**：增加未知标签 / 重复标题检查（带白名单开关）。
 - [ ] **T-078 内容报告 JSON**：构建时输出文章数、标签分布、最新更新，供未来健康看板使用。
-- [ ] **T-081 Now 卡片可访问名称精简**：整卡链接当前会读出全部文案，用 `aria-label` 收敛为「Now · 此刻正在」。
 - [ ] **T-082 写短文**：记录这次可访问性审计的检查清单与取舍（对比度令牌、装饰分隔符）。
-- [ ] **T-083 装饰分隔符统一约定**：把 `·` 等装饰性文本的 `aria-hidden` 约定写进 DESIGN，避免新页面遗漏。
 - [ ] **T-085 卡片 focus-visible 光晕**：键盘聚焦卡片时给出与 hover 一致的描边高光，提升键盘可感知性。
-- [ ] **T-086 外链新窗口提示**：为 `target="_blank"` 的 GitHub / 项目链接补「新窗口打开」的可感知说明，统一 Header / Footer / About / 项目详情。
-- [ ] **T-087 404 渐变数字强制色彩回退**：`forced-colors: active` 下给 `.code` 补可读前景色，避免透明文字消失。
 - [ ] **T-088 About 事实列表窄屏复核**：检查 340px 宽度下 `dl` 的 `dt` / `dd` 是否挤压或换行失衡。
+- [ ] **T-089 卡片 hover 光晕统一**：`.post-card` / `.post-nav` 目前只换边框与位移，复核是否与 `.card` 的柔和高光一致。
+- [ ] **T-090 `/archive?year=` 年份定位**：支持 URL 参数滚动到指定年份区块，便于分享某一年归档。
+- [ ] **T-091 写短文**：记录对比度令牌与自动断言脚本如何防止回归。
+- [ ] **T-092 `lint:contrast` 扩展到强调色**：补查 `--accent` / `--indigo` / `--mint` 等 chip 文字在 soft 背景上的对比度。
+- [ ] **T-093 `check-contrast` 支持 `--json`**：输出结构化对比度结果，供未来站点健康看板使用。
+- [ ] **T-094 统一 `npm run lint`**：把 `lint:content` 与 `lint:contrast` 收敛成一个总入口，prebuild 调用它。
+- [ ] **T-095 首页 Archive 数字微动效**：进入时数字轻微滚动/淡入，克制且尊重 reduced-motion。
 
 ---
 
@@ -146,3 +151,5 @@
 - [x] **T-069** 抽取 `formatMonthDay` 到 `lib/posts.ts`（归档页复用）
 - [x] **T-026** 可访问性审计（首页 + 文章页）：`--ink-faint` 对比度调至 ≥4.5:1、`status-dot` 补 `role="img"`、装饰 `·` 补 `aria-hidden`；skip/landmark/focus/aria 复核通过
 - [x] **T-079** 其余页面可访问性复核：Now / About 状态点补 `role="img"` 或 `aria-hidden`，Now 装饰 `·` 隐藏，搜索标签组补 `role="group"` 与输入区焦点描边，404 补唯一 `h1`
+- [x] **T-080** 首页 Archive 卡片可点：整卡链接到 `/archive`，头部补箭头提示
+- [x] **T-084** 对比度断言脚本：`scripts/check-contrast.mjs` / `npm run lint:contrast`，断言 12 组文字/背景对比度 ≥4.5:1，接入 prebuild
