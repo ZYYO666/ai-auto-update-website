@@ -14,6 +14,18 @@
 
 ---
 
+## Iteration 9 · 2026-12-17
+
+- **目标**：清掉 Now 里三个无视觉依赖的小任务（可访问名称、设计约定文档、强制色彩回退）。
+- **完成**：
+  - **T-081** `src/pages/index.astro` 的 Now 整卡链接补 `aria-label="Now · 此刻正在"`，读屏名称收敛。
+  - **T-083** `memory/DESIGN.md` 可访问性红线补充装饰分隔符 `aria-hidden` 约定与 `forced-colors` 回退条目。
+  - **T-087** `src/pages/404.astro` 在 `@media (forced-colors: active)` 下给 `.code` 回退 `CanvasText` 并去掉渐变背景。
+- **验证**：`npm ci` 通过；`npm run check` 0 errors / 0 warnings / 0 hints；`npm run build` 通过（17 pages，prebuild 内容与对比度校验均通过）；产物确认首页链接带 `aria-label`。
+- **下一步**：Now 剩 **T-016**（需视觉环境）与 **T-086**（外链新窗口提示）；下次可直接做 T-086，或从 Next 提升一条（如 T-085 卡片 focus-visible 光晕 / T-094 统一 lint 入口）。
+
+---
+
 ## Iteration 8 · 2026-12-17
 
 - **目标**：清掉 Now 里两个可独立完成的小任务：首页 Archive 卡片可点 + 对比度断言脚本。

@@ -137,6 +137,8 @@ Hover 时卡片通常从 `sm` → `md`，并 `translateY(-3px)`。
 ## 8. 可访问性红线
 
 - 所有图标按钮要有 `aria-label` 或可见文字。
+- 装饰性分隔符（`·`、箭头、星号等）用 `aria-hidden="true"`，避免被读屏读出；文本里的 `·` 也要单独包 `<span aria-hidden="true">·</span>`。
+- 依赖 `background-clip: text` / 透明字的装饰文字，在 `forced-colors: active` 下提供 `CanvasText` 回退。
 - 图片必须有 `alt`（装饰图用 `alt=""`）。
 - 键盘焦点可见（`:focus-visible`，靛蓝描边）。
 - 正文与背景对比度尽可能 ≥ 4.5:1；浅色 `--ink-faint` 只用于辅助小字。
