@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { relative } from 'node:path';
+import { fail, pass } from './lib/lint-report.mjs';
 
 const cssUrl = new URL('../src/styles/global.css', import.meta.url);
 const css = await readFile(cssUrl, 'utf8');
@@ -78,12 +79,10 @@ for (const theme of themes) {
 }
 
 if (failures.length) {
-  console.error(`对比度校验失败，共 ${failures.length} 个问题：`);
-  for (const failure of failures) console.error(`  - ${failure}`);
-  process.exit(1);
+  fail('对比度校验', failures);
 }
 
-console.log(
-  `对比度校验通过（${relative(process.cwd(), cssUrl.pathname)}，${results.length} 组，≥${THRESHOLD}:1）：`
-);
-for (const result of results) console.log(`  - ${result}`);
+pass('对比度校验', [
+  `${relative(process.cwd(), cssUrl.pathname)}，${results.length} 组，≥${THRESHOLD}:1`,
+  ...results,
+]);

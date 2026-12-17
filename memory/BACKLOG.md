@@ -16,6 +16,9 @@
   - 验收：截图对比（如可行）、深色模式无突兀色差。
   - > Iteration 2 未做：需要截图对比，留到有视觉环境时再动。
 
+- [ ] **T-092 `lint:contrast` 扩展到强调色**：补查 `--accent` / `--indigo` / `--mint` 等 chip 文字在 soft 背景上的对比度。
+- [ ] **T-100 抽取 `ExternalLink` 组件**：把 `target="_blank"` + `rel` + `sr-only` 提示收敛为可选组件或工具，减少重复。
+
 ---
 
 ## Next — Now 清空后按兴趣提升
@@ -63,17 +66,20 @@
 - [ ] **T-089 卡片 hover 光晕统一**：`.post-card` / `.post-nav` 目前只换边框与位移，复核是否与 `.card` 的柔和高光一致。
 - [ ] **T-090 `/archive?year=` 年份定位**：支持 URL 参数滚动到指定年份区块，便于分享某一年归档。
 - [ ] **T-091 写短文**：记录对比度令牌与自动断言脚本如何防止回归。
-- [ ] **T-092 `lint:contrast` 扩展到强调色**：补查 `--accent` / `--indigo` / `--mint` 等 chip 文字在 soft 背景上的对比度。
 - [ ] **T-093 `check-contrast` 支持 `--json`**：输出结构化对比度结果，供未来站点健康看板使用。
 - [ ] **T-095 首页 Archive 数字微动效**：进入时数字轻微滚动/淡入，克制且尊重 reduced-motion。
 
-- [ ] **T-096 外链提示构建断言**：在构建后扫描 `dist/`，断言所有 `target="_blank"` 链接都含新窗口提示（`sr-only` 或 `aria-label`）。
 - [ ] **T-097 Footer 外链图标化**：给页脚 GitHub / RSS 补小图标或统一外链样式，检查 460px 下换行节奏。
 - [ ] **T-098 写短文**：记录外链新窗口提示与 `sr-only` 方案的选择（为什么不用 title / 图标）。
 - [ ] **T-099 卡片焦点态对比度复核**：深色模式下检查 `.card:focus-visible` 描边与光晕是否足够可辨。
-- [ ] **T-100 抽取 `ExternalLink` 组件**：把 `target="_blank"` + `rel` + `sr-only` 提示收敛为可选组件或工具，减少重复。
-- [ ] **T-101 `lint` 失败输出统一**：让两个校验脚本共享简洁的通过 / 失败前缀与退出码约定。
 - [ ] **T-102 首页卡片键盘漫游微动效**：Tab 经过可点卡片时给 `.card-arrow` 一点点位移反馈，尊重 reduced-motion。
+- [ ] **T-103 首页 hero 900px 断点留白复核**：检查标题与 Now 卡在这一档的呼吸感，消除空洞或拥挤（需视觉环境）。
+- [ ] **T-104 博客标签计数徽标**：在筛选按钮上显示每个标签的文章数，当前标签高亮时更直观。
+- [ ] **T-105 写短文**：记录「构建前 lint + 构建后外链断言」双保险的取舍。
+- [ ] **T-106 `sr-only` 在 forced-colors 下复核**：确保隐藏文本不会在强制色彩模式中意外可见。
+- [ ] **T-107 抽取 `walkFiles` 工具**：`lint-content` / `check-links` 的目录遍历逻辑收敛到 `scripts/lib`。
+- [ ] **T-108 `lint:links` 通过清单**：可选打印每个页面的外链数量，便于发现异常增长。
+- [ ] **T-109 控制台问候彩蛋**：纯静态、无追踪的一句 bento 风格 console 问候。
 
 ## Later — 有价值但先别急
 
@@ -158,3 +164,5 @@
 - [x] **T-086** 外链新窗口提示：Header / Footer / 首页 / Now / About / 项目详情 7 处 `target="_blank"` 补 `sr-only` 或 `aria-label` 说明，DESIGN.md 记入约定
 - [x] **T-085** 卡片 focus-visible 光晕：`.card:focus-visible` 与 hover 一致（位移、阴影、描边、高光），保留大圆角
 - [x] **T-094** 统一 `npm run lint`：`lint:content` + `lint:contrast` 汇总，`prebuild` 调用
+- [x] **T-096** 外链提示构建断言：`scripts/check-links.mjs` / `npm run lint:links`，扫描 `dist/` 断言 `target="_blank"` 链接含新窗口提示，接入 `postbuild`
+- [x] **T-101** `lint` 失败输出统一：新增 `scripts/lib/lint-report.mjs`，三个校验脚本共享 `[标签] 通过 / 失败` 前缀与退出码

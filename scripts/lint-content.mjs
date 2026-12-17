@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative, extname, sep } from 'node:path';
+import { fail, pass } from './lib/lint-report.mjs';
 
 const contentDir = new URL('../src/content/blog', import.meta.url).pathname;
 const errors = [];
@@ -107,9 +108,7 @@ for (const file of files) {
 }
 
 if (errors.length) {
-  console.error(`内容校验失败，共 ${errors.length} 个问题：`);
-  for (const error of errors) console.error(`  - ${error}`);
-  process.exit(1);
+  fail('内容校验', errors);
 }
 
-console.log(`内容校验通过：${files.length} 篇文章。`);
+pass('内容校验', [`${files.length} 篇文章`]);
