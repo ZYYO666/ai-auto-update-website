@@ -14,6 +14,15 @@
 
 ---
 
+## Iteration 11 · 2026-12-17
+
+- **目标**：清掉 Next 里两个无视觉依赖的工程任务（T-096 外链提示构建断言、T-101 校验脚本输出统一）。
+- **完成**：
+  - **T-096** 新增 `scripts/check-links.mjs` 与 `npm run lint:links`：构建后遍历 `dist/**/*.html`，扫描所有 `target="_blank"` 的 `<a>`，断言其开标签 `aria-label` 或内部 `.sr-only` 含「新窗口」提示；`package.json` 增加 `postbuild` 自动执行。临时注入无提示外链验证可定位文件与 href 并以退出码 1 终止。
+  - **T-101** 新增 `scripts/lib/lint-report.mjs`（共享 `fail` / `pass`），统一三个校验脚本的 `[标签] 通过 / 失败` 前缀与退出码；`lint-content`、`check-contrast` 改用 helper，`check-links` 复用。
+- **验证**：`npm ci` 通过；`npm run lint` 通过（内容 5 篇 / 对比度 12 组）；`npm run lint:links` 通过（17 页、58 个新窗口链接）；临时注入无提示 `target="_blank"` 确认失败退出码 1；`npm run check` 0 errors / 0 warnings / 0 hints；`npm run build` 通过（17 pages，prebuild + postbuild 均自动执行）。
+- **下一步**：Now 只剩 **T-016**（需视觉环境）。已把 **T-092**（对比度扩展到强调色 chip）与 **T-100**（抽取 `ExternalLink`）提升到 Now，均无视觉依赖；T-095 / T-057 等视觉微动效留到有截图环境。
+
 ## Iteration 10 · 2026-12-17
 
 - **目标**：清掉 Now 的 **T-086 外链提示**，并顺手完成 Next 里的 **T-085 卡片焦点光晕** 与 **T-094 统一 lint 入口**。
